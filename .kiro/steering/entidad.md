@@ -12,7 +12,7 @@ Persona usuaria para la demo: Marta, voluntaria ficticia que gestiona las donaci
 - NIF: ficticio con formato de fundación (letra G + 7 dígitos + control válido según el algoritmo oficial).
 - Domicilio fiscal: inventado en Barbastro (Huesca), código postal 22300.
 - Acogida a la Ley 49/2002: sí.
-- Logotipo: icono propio sencillo en SVG (silueta de lince o huella), con texto alternativo.
+- Logotipo: images/logo-empresa.png (usar este archivo; copiarlo a la carpeta de recursos de la app si hace falta). Texto alternativo: "Logotipo de la Fundación Lince del Somontano".
 
 ## Marca de demostración
 Mientras estén cargados los datos de demo, cada certificado (pantalla, impresión y PDF) muestra de forma visible y accesible: "DOCUMENTO DE DEMOSTRACIÓN — DATOS FICTICIOS — SIN VALIDEZ FISCAL". Al vaciar los datos de demo y rellenar una entidad real, desaparece.
