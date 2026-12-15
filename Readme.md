@@ -10,7 +10,7 @@
 
 > Ayudamos a las ONG pequeñas a registrar sus donaciones y a emitir en un clic los certificados fiscales que sus donantes necesitan para Hacienda.
 
-## 1. El problema y a quién ayuda
+## 1. El problema y  a quién ayuda
 
 Las ONG pequeñas viven del voluntariado y de recursos muy ajustados. Cada enero, alguien del equipo (a menudo una persona voluntaria sin formación técnica) prepara a mano los certificados de donación que los donantes necesitan para deducirse el donativo en el IRPF.
 
