@@ -16,7 +16,9 @@ export function guardarEntidad(estado, datos = {}) {
     denominacion: texto(datos.denominacion),
     nif: normalizarNif(datos.nif),
     domicilio: texto(datos.domicilio),
+    codigoPostal: texto(datos.codigoPostal),
     municipio: texto(datos.municipio),
+    provincia: texto(datos.provincia),
     acogidaLey49: datos.acogidaLey49 === true,
   };
   return { ok: true, estado: { ...estado, entidad }, errores: [] };

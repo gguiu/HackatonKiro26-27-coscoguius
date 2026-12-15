@@ -24,7 +24,9 @@ export function render(contenedor, ctx) {
     crearCampo({ id: 'denominacion', etiqueta: 'Denominación', obligatorio: true, valor: entidad.denominacion ?? '' }),
     crearCampo({ id: 'nif', etiqueta: 'NIF', obligatorio: true, valor: entidad.nif ?? '' }),
     crearCampo({ id: 'domicilio', etiqueta: 'Domicilio fiscal', obligatorio: true, valor: entidad.domicilio ?? '' }),
+    crearCampo({ id: 'codigoPostal', etiqueta: 'Código postal', obligatorio: true, valor: entidad.codigoPostal ?? '' }),
     crearCampo({ id: 'municipio', etiqueta: 'Municipio', obligatorio: true, valor: entidad.municipio ?? '' }),
+    crearCampo({ id: 'provincia', etiqueta: 'Provincia', obligatorio: true, valor: entidad.provincia ?? '' }),
     crearCampo({
       id: 'acogidaLey49',
       etiqueta: 'Entidad acogida al régimen fiscal de la Ley 49/2002',
@@ -55,7 +57,9 @@ export function render(contenedor, ctx) {
       denominacion: formulario.elements.denominacion.value,
       nif: formulario.elements.nif.value,
       domicilio: formulario.elements.domicilio.value,
+      codigoPostal: formulario.elements.codigoPostal.value,
       municipio: formulario.elements.municipio.value,
+      provincia: formulario.elements.provincia.value,
       acogidaLey49: formulario.elements.acogidaLey49.checked,
     };
 

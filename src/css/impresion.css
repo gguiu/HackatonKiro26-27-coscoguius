@@ -1,9 +1,8 @@
-/* Hoja de estilos de impresión (Req 11.2, 12.3, 12.4, 12.5).
-   Se enlaza desde index.html con media="print" o se aplica por @media print. */
+/* Hoja de estilos de impresión: el certificado cabe en una hoja A4. */
 
 @page {
   size: A4;
-  margin: 20mm;
+  margin: 15mm;
 }
 
 @media print {
@@ -11,8 +10,8 @@
   body {
     background: #fff !important;
     color: #000 !important;
-    font-size: 12pt;
-    line-height: 1.4;
+    font-size: 11pt;
+    line-height: 1.3;
   }
 
   /* Texto negro sobre blanco en todo el contenido */
@@ -24,46 +23,22 @@
     text-shadow: none !important;
   }
 
-  /* Elementos que no se imprimen: navegación, pie, botones, enlace de saltar,
-     diálogos y región de avisos */
+  /* No se imprimen: cabecera de la app, navegación, pie, región de avisos,
+     enlace de saltar, botones, diálogos y elementos .no-imprimir */
+  body > header,
   nav,
   footer,
+  #region-aria-live,
+  .saltar,
+  .saltar-contenido,
   button,
   [role="button"],
   input[type="button"],
   input[type="submit"],
   input[type="reset"],
   dialog,
-  .saltar-contenido,
-  .saltar,
-  a[href="#contenido"],
-  a[href="#main"],
-  [aria-live],
   .no-imprimir {
     display: none !important;
-  }
-
-  /* Cabecera: solo el logotipo; se oculta el resto de la navegación */
-  header {
-    display: block !important;
-    border: 0 !important;
-    padding: 0 !important;
-  }
-
-  header nav {
-    display: none !important;
-  }
-
-  /* Logotipo visible y con sus colores originales */
-  img,
-  .logo,
-  .certificado-logo {
-    display: block !important;
-    max-width: 100% !important;
-    max-height: 30mm;
-    height: auto;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
   }
 
   /* Contenido completo del certificado, sin recortes ni desplazamientos */
@@ -78,15 +53,87 @@
     padding: 0 !important;
   }
 
-  .certificado {
-    break-inside: avoid-page;
+  /* Cabecera del certificado: logotipo, marca de demostración y título */
+  .certificado-cabecera {
+    display: block !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 0 4mm;
+  }
+
+  .certificado-cabecera .certificado-logo {
+    display: block !important;
+    max-width: 100% !important;
+    max-height: 18mm;
+    width: auto;
+    height: auto;
+    margin: 0 0 3mm;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .certificado-cabecera p {
+    margin: 0 0 2mm;
+  }
+
+  .certificado,
+  .certificado section {
+    break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  .certificado section {
+    margin: 0 0 4mm;
+    padding: 0;
   }
 
   .certificado h1,
   .certificado h2 {
     break-after: avoid;
     page-break-after: avoid;
+  }
+
+  .certificado h1 {
+    font-size: 16pt;
+    margin: 0 0 3mm;
+  }
+
+  .certificado h2 {
+    font-size: 12pt;
+    margin: 0 0 2mm;
+  }
+
+  .certificado p {
+    margin: 0 0 2mm;
+  }
+
+  /* Listas de datos en dos columnas: "Etiqueta: valor" */
+  .certificado dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 3mm;
+    row-gap: 1mm;
+    margin: 0 0 2mm;
+  }
+
+  .certificado dt {
+    font-weight: bold;
+    margin: 0;
+  }
+
+  .certificado dt::after {
+    content: ": ";
+  }
+
+  .certificado dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* Espacio para la firma y el sello */
+  .certificado .firma {
+    min-height: 20mm;
+    margin-top: 4mm;
   }
 
   /* Los enlaces se leen como texto normal */

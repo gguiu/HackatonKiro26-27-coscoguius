@@ -23,7 +23,9 @@ function crearEstado() {
       denominacion: PAYLOAD,
       nif: 'G12345674',
       domicilio: PAYLOAD,
+      codigoPostal: '22300',
       municipio: PAYLOAD,
+      provincia: PAYLOAD,
       acogidaLey49: true,
     },
     donantes: [
@@ -114,4 +116,27 @@ test('Req 20.5: el certificado pinta los datos con HTML como texto', () => {
   assert.ok(doc.textContent.includes(PAYLOAD), 'el HTML debe verse como texto');
   const dd = [...doc.querySelectorAll('dd')].map((n) => n.textContent);
   assert.ok(dd.some((t) => t.includes(`${PAYLOAD} ${PAYLOAD}`)), 'nombre del donante como texto');
+});
+
+// Preservación (Req 3.1, 3.2): logotipo de la fundación y marca de demo siguen en el DOM del certificado.
+// **Validates: Requirements 3.1, 3.2**
+test('Req 3.1, 3.2: el certificado conserva el logotipo y la marca de demo', () => {
+  const estadoDemo = { ...crearEstado(), indicadorDemo: true };
+  const ctx = { ...crearCtx(['don-1']), obtenerEstado: () => estadoDemo };
+  const c = contenedorNuevo();
+  renderCertificado(c, ctx);
+  const doc = c.querySelector('article.certificado');
+  assert.ok(doc, 'debe haber documento de certificado');
+  const logo = doc.querySelector('img.certificado-logo');
+  assert.ok(logo, 'debe haber logotipo de la fundación');
+  assert.ok(logo.getAttribute('alt'), 'el logotipo tiene texto alternativo');
+  const marca = doc.querySelector('.marca-demo[data-marca-demo]');
+  assert.ok(marca, 'debe haber marca de demo');
+  assert.ok(marca.textContent.trim().length > 0, 'la marca de demo tiene texto');
+
+  // Sin indicador de demo no hay marca, pero el logotipo permanece.
+  const c2 = contenedorNuevo();
+  renderCertificado(c2, crearCtx(['don-1']));
+  assert.equal(c2.querySelector('.marca-demo'), null);
+  assert.ok(c2.querySelector('img.certificado-logo'));
 });

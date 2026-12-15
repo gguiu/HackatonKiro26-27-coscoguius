@@ -44,13 +44,13 @@ function formulario(lista, invalidos, buenos, malos) {
 }
 
 // ---------- Entidad (Req 1.4) ----------
-const CAMPOS_ENTIDAD = ['denominacion', 'nif', 'domicilio', 'municipio'];
+const CAMPOS_ENTIDAD = ['denominacion', 'nif', 'domicilio', 'codigoPostal', 'municipio', 'provincia'];
 const entidadCaso = subconjunto(CAMPOS_ENTIDAD).chain((invalidos) =>
   formulario(
     CAMPOS_ENTIDAD,
     invalidos,
-    { denominacion: textoOk, nif: fc.oneof(dniOk, cifOk), domicilio: textoOk, municipio: textoOk },
-    { denominacion: textoVacio, nif: nifMalo, domicilio: textoVacio, municipio: textoVacio },
+    { denominacion: textoOk, nif: fc.oneof(dniOk, cifOk), domicilio: textoOk, codigoPostal: digitos(5), municipio: textoOk, provincia: textoOk },
+    { denominacion: textoVacio, nif: nifMalo, domicilio: textoVacio, codigoPostal: fc.oneof(textoVacio, digitos(4)), municipio: textoVacio, provincia: textoVacio },
   ).chain((datos) => fc.boolean().map((acogidaLey49) => ({ invalidos, datos: { ...datos, acogidaLey49 } }))),
 );
 
@@ -82,6 +82,68 @@ test('Property 4: entidad, guardar con errores no modifica el estado y completo 
         assert.deepEqual(r.errores, []);
       }
       assert.deepEqual(estado, copia); // la entrada nunca se modifica
+    }),
+    RUN,
+  );
+});
+
+// ---------- Entidad: código postal y provincia (Property 5) ----------
+const rodeado = (g) =>
+  fc.tuple(fc.constantFrom('', ' ', '  '), g, fc.constantFrom('', ' ', '  ')).map(([a, v, b]) => a + v + b);
+const cpMaloEntidad = fc.oneof(textoVacio, digitos(4), digitos(6), fc.constant('abcde'), fc.constant('1234a'));
+
+const entidadCpProvCaso = fc
+  .tuple(fc.boolean(), fc.boolean())
+  .chain(([cpInvalido, provInvalida]) =>
+    fc
+      .tuple(
+        textoOk,
+        fc.oneof(dniOk, cifOk),
+        textoOk,
+        textoOk,
+        cpInvalido ? cpMaloEntidad : rodeado(digitos(5)),
+        provInvalida ? textoVacio : rodeado(textoOk),
+        fc.boolean(),
+      )
+      .map(([denominacion, nif, domicilio, municipio, codigoPostal, provincia, acogidaLey49]) => ({
+        cpInvalido,
+        provInvalida,
+        datos: { denominacion, nif, domicilio, municipio, codigoPostal, provincia, acogidaLey49 },
+      })),
+  );
+
+// Feature: certificado-impresion-domicilio, Property 5: La ficha de la entidad valida y conserva código postal y provincia
+// **Validates: Requirements 2.10, 2.11, 3.9**
+test('Property 5: entidad, validarEntidad rechaza código postal inválido y provincia vacía con un error por campo', () => {
+  fc.assert(
+    fc.property(entidadCpProvCaso, ({ cpInvalido, provInvalida, datos }) => {
+      const esperados = [...(cpInvalido ? ['codigoPostal'] : []), ...(provInvalida ? ['provincia'] : [])];
+      assert.deepEqual(campos(validarEntidad(datos)), ordenados(esperados));
+    }),
+    RUN,
+  );
+});
+
+// Feature: certificado-impresion-domicilio, Property 5: La ficha de la entidad valida y conserva código postal y provincia
+// **Validates: Requirements 2.10, 2.11, 3.9**
+test('Property 5: entidad, guardarEntidad rechaza sin tocar el estado y guarda codigoPostal y provincia recortados', () => {
+  fc.assert(
+    fc.property(entidadCpProvCaso, ({ cpInvalido, provInvalida, datos }) => {
+      const estado = { entidad: null, donantes: [], donaciones: [], certificados: [], indicadorDemo: true };
+      const copia = structuredClone(estado);
+      const r = guardarEntidad(estado, datos);
+      if (cpInvalido || provInvalida) {
+        const esperados = [...(cpInvalido ? ['codigoPostal'] : []), ...(provInvalida ? ['provincia'] : [])];
+        assert.equal(r.ok, false);
+        assert.equal(r.estado, estado);
+        assert.deepEqual(campos(r.errores), ordenados(esperados));
+      } else {
+        assert.equal(r.ok, true);
+        assert.deepEqual(r.errores, []);
+        assert.equal(r.estado.entidad.codigoPostal, datos.codigoPostal.trim());
+        assert.equal(r.estado.entidad.provincia, datos.provincia.trim());
+      }
+      assert.deepEqual(estado, copia);
     }),
     RUN,
   );

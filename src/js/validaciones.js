@@ -91,6 +91,15 @@ export function validarEntidad(datos = {}) {
   if (!vacio(datos.nif) && !esNifValido(datos.nif)) {
     errores.push({ campo: 'nif', mensaje: 'El NIF no es válido.' }); // Req 1.5
   }
+  // Req 2.10, 2.11: un único error por campo
+  if (vacio(datos.codigoPostal)) {
+    errores.push({ campo: 'codigoPostal', mensaje: 'El código postal es obligatorio.' });
+  } else if (!esCodigoPostalValido(String(datos.codigoPostal).trim())) {
+    errores.push({ campo: 'codigoPostal', mensaje: 'El código postal debe tener exactamente 5 dígitos.' });
+  }
+  if (vacio(datos.provincia)) {
+    errores.push({ campo: 'provincia', mensaje: 'La provincia es obligatoria.' });
+  }
   return errores;
 }
 

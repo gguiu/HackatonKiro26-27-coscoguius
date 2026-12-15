@@ -2,7 +2,7 @@
 // Funciones puras: nunca modifican su entrada.
 
 import { esNifValido } from './validaciones.js';
-import { nombreCompleto, formatearImporte, isoAFechaEs } from './formato.js';
+import { nombreCompleto, formatearImporte, isoAFechaEs, domicilioCompleto } from './formato.js';
 
 export const VISTA_ENTIDAD = '#/entidad';
 export const VISTA_DONANTES = '#/donantes';
@@ -29,6 +29,9 @@ export function comprobarEmision(estado, idDonacion) {
   if (vacio(e?.nif)) faltas.push(falta('NIF de la entidad', VISTA_ENTIDAD));
   else if (!esNifValido(e.nif)) faltas.push(falta('El NIF de la entidad no es válido', VISTA_ENTIDAD));
   if (vacio(e?.municipio)) faltas.push(falta('Municipio de la entidad', VISTA_ENTIDAD));
+  if (vacio(e?.domicilio) || vacio(e?.codigoPostal) || vacio(e?.provincia)) {
+    faltas.push(falta('Domicilio fiscal de la entidad', VISTA_ENTIDAD));
+  }
   if (e?.acogidaLey49 !== true) {
     faltas.push(falta('La entidad debe estar acogida al régimen fiscal de la Ley 49/2002', VISTA_ENTIDAD));
   }
@@ -50,7 +53,7 @@ export function comprobarEmision(estado, idDonacion) {
     }
     if (vacio(donante.nif)) faltas.push(falta('NIF del donante', VISTA_DONANTES));
     else if (!esNifValido(donante.nif)) faltas.push(falta('El NIF del donante no es válido', VISTA_DONANTES));
-    if (vacio(donante.direccion)) faltas.push(falta('Domicilio fiscal del donante', VISTA_DONANTES));
+    if (vacio(donante.direccion) || vacio(donante.codigoPostal) || vacio(donante.municipio) || vacio(donante.provincia)) faltas.push(falta('Domicilio fiscal del donante', VISTA_DONANTES));
   }
 
   // Donación
@@ -115,11 +118,20 @@ export function construirCertificado(estado, idDonacion, { incluirProyecto = fal
     logo: { ...LOGO_CERTIFICADO },
     titulo: 'Certificado de donación',
     referenciaLegal: 'Certificado emitido conforme al artículo 24 de la Ley 49/2002, de 23 de diciembre, de régimen fiscal de las entidades sin fines lucrativos y de los incentivos fiscales al mecenazgo.',
-    entidad: { denominacion: e.denominacion ?? '', nif: e.nif ?? '' },
+    entidad: {
+      denominacion: e.denominacion ?? '',
+      nif: e.nif ?? '',
+      domicilio: domicilioCompleto({
+        direccion: e.domicilio,
+        codigoPostal: e.codigoPostal,
+        municipio: e.municipio,
+        provincia: e.provincia,
+      }),
+    },
     donante: {
       nombre: nombreCompleto(donante),
       nif: donante.nif ?? '',
-      domicilio: donante.direccion ?? '',
+      domicilio: domicilioCompleto(donante),
     },
     mencionArticulo16: 'La entidad está incluida entre las entidades beneficiarias del mecenazgo reguladas en el artículo 16 de la Ley 49/2002 y acogida al régimen fiscal del Título II de dicha ley.',
     fechaDonacion: isoAFechaEs(donacion.fecha),

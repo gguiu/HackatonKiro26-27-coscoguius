@@ -1,0 +1,323 @@
+{
+  "pbtResults": {
+    "1.1 Ampliar `tests/certificado-contenido.propiedades.test.js` con la propiedad 1: el domicilio del donante contiene dirección, código postal, municipio y provincia en ese orden": {
+      "status": "passed",
+      "failingExample": "Falla como se esperaba: falta código postal \"00000\" en el domicilio \"Ó\" (el domicilio solo contiene la dirección). Contraejemplo: direccion \"Ó\", codigoPostal \"00000\", municipioDonante \"a\", provincia \"í\".",
+      "lastRunTimestamp": 1797327967973
+    },
+    "1.2 Ampliar el mismo archivo con la propiedad 2: `modelo.entidad.domicilio` contiene domicilio, código postal, municipio y provincia en ese orden": {
+      "status": "passed",
+      "failingExample": "{\"municipio\":\"ñ\",\"domicilioEntidad\":\"A\",\"codigoPostalEntidad\":\"00000\",\"provinciaEntidad\":\"Á\", ...} -> m.entidad.domicilio no es un string (el modelo no expone entidad.domicilio)",
+      "lastRunTimestamp": 1797328005247
+    },
+    "1.3 Ampliar `tests/emision-faltas.propiedades.test.js` con la propiedad 3: falta de `codigoPostal`, `municipio` o `provincia` del donante (vacío o solo espacios) rechaza la emisión con \"Domicilio fiscal del donante\" enlazada a `#/donantes`": {
+      "status": "passed",
+      "failingExample": "Counterexample: [\"00000000T\",\"00000000T\",[\"codigoPostal\"],\"\"] — emitirCertificado devuelve ok:true aunque falte codigoPostal (el código actual solo exige direccion)",
+      "lastRunTimestamp": 1797328052643
+    },
+    "1.5 Ampliar `tests/emision-faltas.propiedades.test.js` con la propiedad 6: falta de `domicilio`, `codigoPostal` o `provincia` de la entidad rechaza la emisión con \"Domicilio fiscal de la entidad\" enlazada a `#/entidad`": {
+      "status": "passed",
+      "failingExample": "Counterexample: [\"00000000T\",\"00000000T\",[\"domicilio\"],\"\"] (la emisión devuelve ok:true; el código actual no comprueba domicilio/codigoPostal/provincia de la entidad)",
+      "lastRunTimestamp": 1797328169842
+    },
+    "3.1 Añadir `domicilioCompleto` en `src/js/formato.js` y crear `tests/domicilio.propiedades.test.js` con la propiedad 4": {
+      "status": "passed",
+      "lastRunTimestamp": 1797328370783
+    }
+  },
+  "executionHistory": {
+    "1.1 Ampliar `tests/certificado-contenido.propiedades.test.js` con la propiedad 1: el domicilio del donante contiene dirección, código postal, municipio y provincia en ese orden": [
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797327919789
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797327928540
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797327977758
+      }
+    ],
+    "1.2 Ampliar el mismo archivo con la propiedad 2: `modelo.entidad.domicilio` contiene domicilio, código postal, municipio y provincia en ese orden": [
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797327920213
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797327982113
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797328014748
+      }
+    ],
+    "1.3 Ampliar `tests/emision-faltas.propiedades.test.js` con la propiedad 3: falta de `codigoPostal`, `municipio` o `provincia` del donante (vacío o solo espacios) rechaza la emisión con \"Domicilio fiscal del donante\" enlazada a `#/donantes`": [
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797327920403
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797328018852
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797328062309
+      }
+    ],
+    "1.4 Crear `tests/impresion-favicon-demo.test.js` con tests de ejemplo y smoke": [
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797327920565
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797328066514
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797328124165
+      }
+    ],
+    "1.5 Ampliar `tests/emision-faltas.propiedades.test.js` con la propiedad 6: falta de `domicilio`, `codigoPostal` o `provincia` de la entidad rechaza la emisión con \"Domicilio fiscal de la entidad\" enlazada a `#/entidad`": [
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797327920744
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797328128286
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797328181742
+      }
+    ],
+    "1.6 Ampliar `tests/validacion-campos.propiedades.test.js` con la propiedad 5 y crear `tests/entidad-formulario.dom.test.js` con el test de ejemplo de la vista": [
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797327920939
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797328184281
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797328273866
+      }
+    ],
+    "2.1 Ejecutar `npm test` antes de corregir y anotar los tests que pasan (`marca-demo`, `certificado-proyecto`, `reemision`, `escapado.dom`, `numeracion`, `validacion-campos`, `almacenamiento` y `emision-faltas`, salvo las propiedades nuevas). Añadir un test de ejemplo en `tests/escapado.dom.test.js` que compruebe que el logotipo de la fundación y la marca de demo siguen en el DOM del certificado": [
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797327921118
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797328278491
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797328329761
+      }
+    ],
+    "3.1 Añadir `domicilioCompleto` en `src/js/formato.js` y crear `tests/domicilio.propiedades.test.js` con la propiedad 4": [
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797327921309
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797328334261
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797328379679
+      }
+    ],
+    "3.2 Actualizar `src/js/certificados.js`": [
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797327921513
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797328384097
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797328418857
+      }
+    ],
+    "3.3 Actualizar `src/js/vistas/certificado.js`": [
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797327921701
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797328422623
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797328438225
+      }
+    ],
+    "3.4 Reescribir las reglas de `src/css/impresion.css`": [
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797327921869
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797328443355
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797328501293
+      }
+    ],
+    "3.5 Añadir `<link rel=\"icon\" type=\"image/png\" href=\"assets/logo-fundacion.png\">` en `src/index.html`": [
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797327922257
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797328504652
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797328659373
+      }
+    ],
+    "3.6 Actualizar `src/js/validaciones.js` y `src/js/entidad.js`": [
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797327922403
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797328664283
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797328963635
+      }
+    ],
+    "3.7 Actualizar `src/js/vistas/entidad.js`": [
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797327922548
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797328968663
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797329462681
+      }
+    ],
+    "3.8 Actualizar los fixtures de los tests existentes": [
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797327922690
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797329467151
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797329540663
+      }
+    ],
+    "4. Checkpoint: verificar la corrección y la regresión": [
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797327922858
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797329544720
+      },
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797329564499
+      }
+    ],
+    "1. Escribir tests de exploración que fallan con el código sin corregir": [
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797328273936
+      }
+    ],
+    "2. Escribir tests de preservación que pasan con el código sin corregir": [
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797328330194
+      }
+    ],
+    "3. Implementar la corrección": [
+      {
+        "executionId": "22d3ce6b-54a5-46c3-bc63-ba8d729cd9d2",
+        "chatSessionId": "sess_fd5e080a-5684-4def-a161-ed8b6a17b7cb",
+        "timestamp": 1797329540735
+      }
+    ]
+  }
+}

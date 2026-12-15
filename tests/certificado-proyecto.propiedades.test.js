@@ -23,7 +23,9 @@ function crearEstado({ proyecto: p, importeCentimos, indicadorDemo }) {
       denominacion: 'Fundación Lince del Somontano',
       nif: '12345678Z',
       domicilio: 'Calle Mayor 1',
+      codigoPostal: '22300',
       municipio: 'Barbastro',
+      provincia: 'Huesca',
       acogidaLey49: true,
     },
     donantes: [

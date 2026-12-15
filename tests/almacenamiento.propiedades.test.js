@@ -23,7 +23,9 @@ const entidad = fc.record({
   denominacion: texto,
   nif: texto,
   domicilio: texto,
+  codigoPostal: fc.string({ unit: fc.constantFrom(...'0123456789'.split('')), minLength: 5, maxLength: 5 }),
   municipio: texto,
+  provincia: texto,
   acogidaLey49: fc.boolean(),
 }, { noNullPrototype: true });
 

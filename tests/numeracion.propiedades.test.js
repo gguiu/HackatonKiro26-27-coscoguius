@@ -13,7 +13,10 @@ function estadoBase() {
     entidad: {
       denominacion: 'Fundación de prueba',
       nif: 'A58818501',
+      domicilio: 'Calle Mayor 2',
+      codigoPostal: '28001',
       municipio: 'Madrid',
+      provincia: 'Madrid',
       acogidaLey49: true,
     },
     donantes: [{
@@ -23,6 +26,9 @@ function estadoBase() {
       apellidos: 'García',
       nif: '12345678Z',
       direccion: 'Calle Mayor 1',
+      codigoPostal: '28001',
+      municipio: 'Madrid',
+      provincia: 'Madrid',
       anonimizado: false,
     }],
     donaciones: Array.from({ length: TOTAL }, (_, i) => ({

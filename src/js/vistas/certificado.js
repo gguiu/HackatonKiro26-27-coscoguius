@@ -25,6 +25,7 @@ function pintarDocumento(modelo) {
   doc.setAttribute('aria-label', 'Documento del certificado de donación');
 
   const cab = document.createElement('header');
+  cab.className = 'certificado-cabecera';
   const logo = document.createElement('img');
   logo.className = 'certificado-logo';
   logo.src = modelo.logo.src;
@@ -47,6 +48,7 @@ function pintarDocumento(modelo) {
     lista([
       ['Denominación', modelo.entidad.denominacion],
       ['NIF', modelo.entidad.nif],
+      ['Domicilio fiscal', modelo.entidad.domicilio],
     ]),
     el('p', modelo.mencionArticulo16),
   );
@@ -57,7 +59,7 @@ function pintarDocumento(modelo) {
     lista([
       ['Nombre o razón social', modelo.donante.nombre],
       ['NIF', modelo.donante.nif],
-      ['Domicilio', modelo.donante.domicilio],
+      ['Domicilio fiscal', modelo.donante.domicilio],
     ]),
   );
 

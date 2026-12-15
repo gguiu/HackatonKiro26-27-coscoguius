@@ -22,12 +22,18 @@ const escenario = fc.record({
   denominacion: texto,
   nifEntidad: dni,
   municipio: texto,
+  domicilioEntidad: texto,
+  codigoPostalEntidad: fc.stringMatching(/^[0-9]{5}$/),
+  provinciaEntidad: texto,
   tipo: fc.constantFrom('fisica', 'juridica'),
   nombre: texto,
   apellidos: texto,
   razonSocial: texto,
   nifDonante: dni,
   direccion: texto,
+  codigoPostal: fc.stringMatching(/^[0-9]{5}$/),
+  municipioDonante: texto,
+  provincia: texto,
   importeCentimos: fc.integer({ min: 1, max: 100000000 }),
   fechaDonacion: fechaIso,
   fechaEmision: fechaIso,
@@ -35,15 +41,19 @@ const escenario = fc.record({
   indicadorDemo: fc.boolean(),
 });
 
+function domicilioDonante(e) {
+  return { direccion: e.direccion, codigoPostal: e.codigoPostal, municipio: e.municipioDonante, provincia: e.provincia };
+}
+
 function montar(e) {
   const donante = e.tipo === 'juridica'
-    ? { id: 'd1', tipo: 'juridica', razonSocial: e.razonSocial, nif: e.nifDonante, direccion: e.direccion }
-    : { id: 'd1', tipo: 'fisica', nombre: e.nombre, apellidos: e.apellidos, nif: e.nifDonante, direccion: e.direccion };
+    ? { id: 'd1', tipo: 'juridica', razonSocial: e.razonSocial, nif: e.nifDonante, ...domicilioDonante(e) }
+    : { id: 'd1', tipo: 'fisica', nombre: e.nombre, apellidos: e.apellidos, nif: e.nifDonante, ...domicilioDonante(e) };
   return {
     version: 1,
     inicializado: true,
     indicadorDemo: e.indicadorDemo,
-    entidad: { denominacion: e.denominacion, nif: e.nifEntidad, domicilio: 'Calle Mayor 1', municipio: e.municipio, acogidaLey49: true },
+    entidad: { denominacion: e.denominacion, nif: e.nifEntidad, domicilio: e.domicilioEntidad, codigoPostal: e.codigoPostalEntidad, municipio: e.municipio, provincia: e.provinciaEntidad, acogidaLey49: true },
     donantes: [{ ...donante, consentimiento: true, anonimizado: false }],
     donaciones: [
       { id: 'don-1', idDonante: 'd1', fecha: e.fechaDonacion, importeCentimos: e.importeCentimos, formaPago: 'transferencia', proyecto: null },
@@ -70,7 +80,6 @@ test('Property 13: el modelo del certificado contiene todo el contenido obligato
       assert.equal(m.donante.nif, e.nifDonante);
       assert.equal(m.donante.nombre, nombreCompleto(estado.donantes[0]));
       assert.ok(m.donante.nombre.trim() !== '');
-      assert.equal(m.donante.domicilio, e.direccion);
       // Entidad (8.2)
       assert.equal(m.entidad.denominacion, e.denominacion);
       assert.equal(m.entidad.nif, e.nifEntidad);
@@ -89,6 +98,63 @@ test('Property 13: el modelo del certificado contiene todo el contenido obligato
       // Artículo 24, firma y sello (8.7)
       assert.match(m.referenciaLegal, /artículo 24/);
       assert.ok(typeof m.firmaYSello === 'string' && /firma/i.test(m.firmaYSello) && /sello/i.test(m.firmaYSello));
+    }),
+    { numRuns: 100 },
+  );
+});
+
+// Feature: certificado-impresion-domicilio, Property 1: El domicilio del donante contiene los cuatro componentes
+// **Validates: Requirements 2.4, 3.4**
+test('Property 1: el domicilio del donante contiene dirección, código postal, municipio y provincia en orden', () => {
+  fc.assert(
+    fc.property(escenario, (e) => {
+      const estado = montar(e);
+      const emision = emitirCertificado(estado, 'don-1', e.fechaEmision);
+      assert.equal(emision.ok, true);
+
+      const m = construirCertificado(emision.estado, 'don-1', { incluirProyecto: e.incluirProyecto });
+      const domicilio = m.donante.domicilio;
+
+      let desde = 0;
+      for (const [nombre, valor] of [
+        ['dirección', e.direccion.trim()],
+        ['código postal', e.codigoPostal],
+        ['municipio', e.municipioDonante.trim()],
+        ['provincia', e.provincia.trim()],
+      ]) {
+        const pos = domicilio.indexOf(valor, desde);
+        assert.ok(pos >= 0, `falta ${nombre} "${valor}" en el domicilio "${domicilio}"`);
+        desde = pos + valor.length;
+      }
+    }),
+    { numRuns: 100 },
+  );
+});
+
+// Feature: certificado-impresion-domicilio, Property 2: El domicilio de la entidad contiene los cuatro componentes
+// **Validates: Requirements 2.5**
+test('Property 2: el domicilio de la entidad contiene domicilio, código postal, municipio y provincia en orden', () => {
+  fc.assert(
+    fc.property(escenario, (e) => {
+      const estado = montar(e);
+      const emision = emitirCertificado(estado, 'don-1', e.fechaEmision);
+      assert.equal(emision.ok, true);
+
+      const m = construirCertificado(emision.estado, 'don-1', { incluirProyecto: e.incluirProyecto });
+      const domicilio = m.entidad.domicilio;
+      assert.equal(typeof domicilio, 'string', 'el modelo no expone entidad.domicilio');
+
+      let desde = 0;
+      for (const [nombre, valor] of [
+        ['domicilio', e.domicilioEntidad.trim()],
+        ['código postal', e.codigoPostalEntidad],
+        ['municipio', e.municipio.trim()],
+        ['provincia', e.provinciaEntidad.trim()],
+      ]) {
+        const pos = domicilio.indexOf(valor, desde);
+        assert.ok(pos >= 0, `falta ${nombre} "${valor}" en el domicilio "${domicilio}"`);
+        desde = pos + valor.length;
+      }
     }),
     { numRuns: 100 },
   );

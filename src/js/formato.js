@@ -105,3 +105,18 @@ export function nombreCompleto(donante) {
     .filter(Boolean)
     .join(' ');
 }
+
+/**
+ * 'Dirección, CP Municipio (Provincia)'. Recorta cada parte, omite las vacías
+ * y trata undefined/null como vacías. Devuelve '' si todas están vacías.
+ */
+// Req 2.4, 2.5
+export function domicilioCompleto({ direccion, codigoPostal, municipio, provincia } = {}) {
+  const limpia = (v) => (typeof v === 'string' ? v.trim() : v == null ? '' : String(v).trim());
+  const dir = limpia(direccion);
+  const cp = limpia(codigoPostal);
+  const mun = limpia(municipio);
+  const prov = limpia(provincia);
+  const localidad = [cp, mun, prov ? `(${prov})` : ''].filter(Boolean).join(' ');
+  return [dir, localidad].filter(Boolean).join(', ');
+}
