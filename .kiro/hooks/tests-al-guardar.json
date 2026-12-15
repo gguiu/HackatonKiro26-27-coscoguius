@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "tests-al-guardar",
+      "description": "Ejecuta npm test al guardar un .js de src/ o tests/",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])(src|tests)[\\\\/].*\\.js$",
+      "action": { "type": "command", "command": "npm test" }
+    }
+  ]
+}

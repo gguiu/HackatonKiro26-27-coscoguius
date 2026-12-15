@@ -108,7 +108,7 @@ Seguimos un desarrollo guiado por especificaciones: primero requisitos, después
 
 **Trazabilidad.** Cada tarea de `tasks.md` indica los requisitos que cubre. En el código, las funciones clave llevan comentarios `// Req X.Y` que apuntan al requisito correspondiente.
 
-**Hooks.** Todavía no hay hooks en `.kiro/hooks`. Los dejamos como mejora (ver "Próximos pasos").
+**Hooks.** Hay dos hooks en `.kiro/hooks`, ambos con el disparador `PostFileSave`: `tests-al-guardar` ejecuta `npm test` al guardar un `.js` de `src/` o `tests/`, y `docs-al-guardar-spec` pide al agente que revise `README.md` y `docs/checklist-accesibilidad.md` al guardar un archivo de `.kiro/specs/`.
 
 **Tests.** 119 pruebas ejecutadas con `node --test`. Las pruebas de propiedades usan [fast-check](https://fast-check.dev/) y cada una se corresponde con una propiedad del diseño. Las de interfaz usan jsdom. Resultado actual: 119 correctas, 0 fallos.
 
@@ -152,7 +152,6 @@ Todos los datos de la demo son ficticios: la entidad, 10 donantes, 75 donaciones
 - Portal del donante para consultar y descargar sus certificados.
 - Certificado anual que agrupe las donaciones de un ejercicio.
 - Exportación de datos para el modelo 182.
-- Hooks de Kiro para automatizar tests y documentación.
 
 ## 10. Pitch
 

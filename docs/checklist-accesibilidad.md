@@ -1,6 +1,6 @@
 # Checklist de accesibilidad y responsive
 
-Revisión manual de los requisitos 17, 18 y 19 (WCAG 2.1 AA y diseño responsive desde 320 px). Las casillas están sin marcar a propósito: se marcan al revisar cada Vista.
+Revisión manual de los requisitos 17, 18 y 19 (WCAG 2.1 AA y diseño responsive desde 320 px). Las casillas se marcan al revisar cada Vista. Las que siguen sin marcar no se han comprobado todavía.
 
 ## Cómo usar este documento
 
@@ -14,9 +14,9 @@ Revisión manual de los requisitos 17, 18 y 19 (WCAG 2.1 AA y diseño responsive
 
 | Criterio | Cómo se cumple en la implementación | Cómo se comprueba | Revisado |
 |---|---|---|---|
-| 17.1 Todo alcanzable con Tab en orden lógico y activable con Enter o Espacio | Elementos nativos `<button>`, `<a>`, `<input>`, `<select>`; sin `tabindex` positivo; orden del DOM igual al visual; enlace "Saltar al contenido" al inicio | Teclado: recorrer con Tab cada Vista y activar cada control con Enter o Espacio | [ ] |
+| 17.1 Todo alcanzable con Tab en orden lógico y activable con Enter o Espacio | Elementos nativos `<button>`, `<a>`, `<input>`, `<select>`; sin `tabindex` positivo; orden del DOM igual al visual; enlace "Saltar al contenido" al inicio | Teclado: recorrer con Tab cada Vista y activar cada control con Enter o Espacio | [x] |
 | 17.2 Sin trampas de foco | Los diálogos de confirmación permiten salir con Escape o con sus botones; no se interceptan Tab ni Mayús+Tab fuera del diálogo | Teclado: entrar y salir de cada Vista y de cada diálogo solo con el teclado | [ ] |
-| 17.3 Foco visible: contorno ≥ 3 px y contraste ≥ 3:1 | `:focus-visible { outline: 3px solid #0b3d91; outline-offset: 2px }` en `base.css` | Teclado: ver el contorno en cada tipo de control. Medir el contraste con axe o con DevTools (selector de color) frente al fondo `#faf6ec` | [ ] |
+| 17.3 Foco visible: contorno ≥ 3 px y contraste ≥ 3:1 | `:focus-visible { outline: 3px solid #0b3d91; outline-offset: 2px }` en `base.css` | Teclado: ver el contorno en cada tipo de control. Medir el contraste con axe o con DevTools (selector de color) frente al fondo `#faf6ec` | [x] |
 | 17.4 El diálogo recibe el foco y lo devuelve al cerrarse | `ui.js` mueve el foco al diálogo al abrirlo y lo restaura en el elemento que lo abrió | Teclado: abrir un diálogo de borrado, comprobar el foco, cerrarlo y comprobar que vuelve al botón de origen | [ ] |
 | 17.5 Escape cierra el diálogo sin ejecutar la acción | Controlador de `keydown` Escape en el diálogo que lo cierra sin llamar a la acción | Teclado: abrir un diálogo, pulsar Escape y comprobar que el registro no se ha borrado ni modificado | [ ] |
 | 17.6 `<button>` para acciones y `<a>` para navegación, sin `div` clicables | Helpers de `ui.js` crean `<button>` y `<a href="#/...">`; no hay `onclick` en `div` ni `span` | axe (reglas de rol y nombre). Inspeccionar el DOM y buscar `div` o `span` con manejadores de clic | [ ] |
@@ -27,7 +27,7 @@ Revisión manual de los requisitos 17, 18 y 19 (WCAG 2.1 AA y diseño responsive
 |---|---|---|---|
 | 18.1 Cada campo con `<label for>` visible | Helper de campo de `ui.js` crea `<label for>` y `<input id>` emparejados | axe (regla `label`). Teclado: comprobar que al pulsar la etiqueta se enfoca el campo | [ ] |
 | 18.2 Obligatorios marcados con texto visible, no solo con color | Texto "(obligatorio)" en la etiqueta | Inspección visual en escala de grises y con captura sin color | [ ] |
-| 18.3 Error en texto asociado con `aria-describedby` y anunciado con `role="alert"` o `aria-live` | El mensaje de error tiene `id`, el campo apunta a él con `aria-describedby` y `aria-invalid="true"`; el mensaje usa `role="alert"` | Enviar cada formulario vacío o inválido; inspeccionar el DOM; opcional: lector de pantalla (NVDA o VoiceOver) | [ ] |
+| 18.3 Error en texto asociado con `aria-describedby` y anunciado con `role="alert"` o `aria-live` | El mensaje de error tiene `id`, el campo apunta a él con `aria-describedby` y `aria-invalid="true"`; el mensaje usa `role="alert"` | Enviar cada formulario vacío o inválido; inspeccionar el DOM; opcional: lector de pantalla (NVDA o VoiceOver) | [x] |
 | 18.4 Foco al primer campo con error | Tras la validación fallida, `ui.js` enfoca el primer campo con error | Teclado: enviar un formulario con varios errores y comprobar que el foco va al primero | [ ] |
 | 18.5 Contraste ≥ 4,5:1 en texto normal y ≥ 3:1 en texto grande y bordes de controles | Paleta en variables CSS de `base.css` (verde `#1f4d2b`, ocre `#8a5a14`, fondo `#faf6ec`); bordes de controles ≥ 3:1 | axe y Lighthouse (contraste de color). Medir con DevTools los bordes de campos y botones | [ ] |
 | 18.6 Ninguna información solo con color | Estados con texto o icono además del color; sección activa con subrayado grueso y `aria-current="page"` | Revisión en escala de grises; comprobar errores, estados y navegación activa | [ ] |
@@ -51,7 +51,7 @@ Revisión manual de los requisitos 17, 18 y 19 (WCAG 2.1 AA y diseño responsive
 
 | Comprobación | Cómo se cumple en la implementación | Cómo se comprueba | Revisado |
 |---|---|---|---|
-| Página A4 | `@page { size: A4 }` en `impresion.css` | Vista previa de impresión: papel A4 | [ ] |
+| Página A4 | `@page { size: A4 }` en `impresion.css` | Vista previa de impresión: papel A4 | [x] |
 | Solo el documento | `impresion.css` oculta `nav`, `footer`, botones y enlace de saltar | Vista previa: no aparecen navegación, pie ni botones | [ ] |
 | Texto negro sobre blanco y logotipo conservado | Colores de impresión y `print-color-adjust: exact` | Vista previa: legibilidad y logotipo presente | [ ] |
 | Marca de demostración (con datos de demo) | Texto repetido en cabecera del documento, no imagen | Vista previa con datos de demo: la marca aparece | [ ] |
@@ -62,11 +62,11 @@ Revisión manual de los requisitos 17, 18 y 19 (WCAG 2.1 AA y diseño responsive
 
 | Fecha | Persona revisora | Herramienta o método | Vistas revisadas | Resultado e incidencias |
 |---|---|---|---|---|
-|  |  |  |  |  |
+| 15/12/2026 | Guillermo Guiu y Bruno Coscojuela | Chrome: Lighthouse, teclado, DevTools 320 px, formulario con NIF inválido, vista previa de impresión A4 | App completa (Lighthouse y teclado); formulario con NIF inválido; certificado (impresión) | Lighthouse Accesibilidad 100. Navegación completa con teclado y foco visible. Error de NIF inválido accesible. 320 px sin scroll horizontal. Certificado en una hoja A4. Sin comprobar: lector de pantalla (NVDA o VoiceOver), foco al primer error, diálogos con teclado, 640 px y escritorio, tamaños táctiles, escala de grises, y la marca de demostración en impresión |
 
 ## Verificación del rediseño visual (tarea 6.3)
 
-Requisitos del spec `rediseno-visual`: 2.4, 2.5, 3.3, 11.6, 12.2, 12.3, 12.7 y 12.8. Las casillas manuales quedan sin marcar hasta que una persona las revise en el navegador.
+Requisitos del spec `rediseno-visual`: 2.4, 2.5, 3.3, 11.6, 12.2, 12.3, 12.7 y 12.8. Las casillas manuales se marcan cuando una persona las revisa en el navegador.
 
 ### Pruebas automáticas
 
@@ -78,13 +78,13 @@ Requisitos del spec `rediseno-visual`: 2.4, 2.5, 3.3, 11.6, 12.2, 12.3, 12.7 y 1
 
 | Comprobación | Requisitos | Cómo se comprueba | Revisado |
 |---|---|---|---|
-| Lighthouse: Accesibilidad 100 en Inicio (`#/`) | 2.4, 2.5, 12.2 | DevTools > Lighthouse > Accesibilidad, en escritorio y en móvil. Registrar la puntuación y justificar cualquier incidencia | [ ] |
-| Teclado y foco | 3.3, 12.3 | Recorrer Inicio y el resto de Vistas con Tab y Mayús+Tab. Comprobar el orden lógico, el contorno de foco visible en cada control y el enlace "Saltar al contenido" | [ ] |
-| Ancho de 320 px | 11.6, 12.7 | DevTools en modo dispositivo a 320 px. Comprobar que no hay barra de desplazamiento horizontal en Inicio ni en las demás Vistas, y que cabecera, navegación y pie se leen bien | [ ] |
-| Vista previa de impresión del Certificado en una hoja A4 | 12.8 | Abrir un Certificado, imprimir (Ctrl+P), papel A4. Comprobar que cabe en una hoja, que no aparecen navegación, pie ni botones, y que el logotipo y el texto se ven correctamente | [ ] |
+| Lighthouse: Accesibilidad 100 en Inicio (`#/`) | 2.4, 2.5, 12.2 | DevTools > Lighthouse > Accesibilidad, en escritorio y en móvil. Registrar la puntuación y justificar cualquier incidencia | [x] |
+| Teclado y foco | 3.3, 12.3 | Recorrer Inicio y el resto de Vistas con Tab y Mayús+Tab. Comprobar el orden lógico, el contorno de foco visible en cada control y el enlace "Saltar al contenido" | [x] |
+| Ancho de 320 px | 11.6, 12.7 | DevTools en modo dispositivo a 320 px. Comprobar que no hay barra de desplazamiento horizontal en Inicio ni en las demás Vistas, y que cabecera, navegación y pie se leen bien | [x] |
+| Vista previa de impresión del Certificado en una hoja A4 | 12.8 | Abrir un Certificado, imprimir (Ctrl+P), papel A4. Comprobar que cabe en una hoja, que no aparecen navegación, pie ni botones, y que el logotipo y el texto se ven correctamente | [x] |
 
 ### Registro
 
 | Fecha | Persona revisora | Herramienta o método | Vistas revisadas | Resultado e incidencias |
 |---|---|---|---|---|
-|  |  | Lighthouse, teclado, DevTools 320 px, vista previa de impresión A4 |  | Pendiente de la revisión manual |
+|  |  | Lighthouse, teclado, DevTools 320 px, vista previa de impresión A4 | Chrome | Lighthouse Accesibilidad 100 en la app; teclado con foco visible; 320 px sin scroll horizontal; Certificado en una hoja A4 |

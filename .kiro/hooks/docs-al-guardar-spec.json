@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "docs-al-guardar-spec",
+      "description": "Mantiene README y checklist de accesibilidad alineados con las specs",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])\\.kiro[\\\\/]specs[\\\\/]",
+      "action": {
+        "type": "agent",
+        "prompt": "Revisa que README.md y docs/checklist-accesibilidad.md reflejan los cambios de la spec y actualízalos si no"
+      }
+    }
+  ]
+}
