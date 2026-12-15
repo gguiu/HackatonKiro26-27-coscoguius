@@ -1,10 +1,10 @@
 # Pitch de 3 minutos · Gestor de donaciones y certificados fiscales
 
-Equipo CoscoGuius. Dos personas: **Persona 1** (P1) y **Persona 2** (P2).
+Equipo CoscoGuius.
 
 Antes de empezar: la app abierta en `http://localhost:8080/src/` con los datos de demo cargados y el navegador en escritorio. Ten la vista móvil (DevTools a 320 px) preparada en otra pestaña.
 
-## 0:00-0:30 · Gancho (P1)
+## 0:00-0:30 · Gancho
 
 **En pantalla:** Inicio de la app, sin tocar nada.
 
@@ -17,9 +17,9 @@ Antes de empezar: la app abierta en `http://localhost:8080/src/` con los datos d
 - "Si falta una frase obligatoria, tampoco."
 - "Y el donante pierde su deducción."
 
-## 0:30-0:45 · Solución (P1)
+## 0:30-0:45 · Solución
 
-**En pantalla:** P1 señala el título de la app.
+**En pantalla:** señala el título de la app.
 
 **Decir:**
 
@@ -27,7 +27,7 @@ Antes de empezar: la app abierta en `http://localhost:8080/src/` con los datos d
 - "Marta registra las donaciones."
 - "Y emite en un clic el certificado válido del artículo 24 de la Ley 49/2002."
 
-## 0:45-2:00 · Demo (P2)
+## 0:45-2:00 · Demo
 
 Sigue este orden en pantalla.
 
@@ -41,7 +41,7 @@ Sigue este orden en pantalla.
 
 Si vas justo de tiempo, recorta la vista móvil y el teclado a una frase cada una.
 
-## 2:00-2:35 · Cómo lo hicimos con Kiro (P2)
+## 2:00-2:35 · Cómo lo hicimos con Kiro
 
 **En pantalla:** carpeta `.kiro` abierta en el IDE, con `steering` y `specs`. Después, la terminal con `npm test`.
 
@@ -55,7 +55,7 @@ Si vas justo de tiempo, recorta la vista móvil y el teclado a una frase cada un
 - "Hemos escrito 119 tests, con pruebas de propiedades con fast-check. Pasan los 119."
 - "Y Lighthouse da 100 en accesibilidad."
 
-## 2:35-3:00 · Impacto y cierre (P1)
+## 2:35-3:00 · Impacto y cierre
 
 **En pantalla:** vuelve a Inicio.
 
