@@ -1,0 +1,753 @@
+{
+    "version":  1,
+    "inicializado":  true,
+    "entidad":  {
+                    "denominacion":  "Fundación Lince del Somontano",
+                    "nif":  "G22000012",
+                    "domicilio":  "Calle del Lince 1",
+                    "codigoPostal":  "22300",
+                    "municipio":  "Barbastro",
+                    "provincia":  "Huesca",
+                    "acogidaLey49":  true
+                },
+    "donantes":  [
+                     {
+                         "tipo":  "fisica",
+                         "apellidos":  "Lasierra Buisán",
+                         "id":  "d-001",
+                         "nombre":  "Ana",
+                         "anonimizado":  false,
+                         "direccion":  "Calle del Cinca 12, 2º A",
+                         "consentimiento":  true,
+                         "codigoPostal":  "22300",
+                         "municipio":  "Barbastro",
+                         "nif":  "17250001R",
+                         "provincia":  "Huesca"
+                     },
+                     {
+                         "tipo":  "fisica",
+                         "apellidos":  "Sarasa Pueyo",
+                         "id":  "d-002",
+                         "nombre":  "Jorge",
+                         "anonimizado":  false,
+                         "direccion":  "Avenida Ficticia 4",
+                         "consentimiento":  true,
+                         "codigoPostal":  "22004",
+                         "municipio":  "Huesca",
+                         "nif":  "17250002W",
+                         "provincia":  "Huesca"
+                     },
+                     {
+                         "tipo":  "fisica",
+                         "apellidos":  "Abadía Español",
+                         "id":  "d-003",
+                         "nombre":  "María Pilar",
+                         "anonimizado":  false,
+                         "direccion":  "Paseo Inventado 27, 3º B",
+                         "consentimiento":  true,
+                         "codigoPostal":  "50006",
+                         "municipio":  "Zaragoza",
+                         "nif":  "17250003A",
+                         "provincia":  "Zaragoza"
+                     },
+                     {
+                         "tipo":  "fisica",
+                         "apellidos":  "Navarro Lacasa",
+                         "id":  "d-004",
+                         "nombre":  "Carlos",
+                         "anonimizado":  false,
+                         "direccion":  "Calle Mayor Ficticia 8",
+                         "consentimiento":  true,
+                         "codigoPostal":  "22400",
+                         "municipio":  "Monzón",
+                         "nif":  "17250004G",
+                         "provincia":  "Huesca"
+                     },
+                     {
+                         "tipo":  "fisica",
+                         "apellidos":  "Ferrer Gil",
+                         "id":  "d-005",
+                         "nombre":  "Lucía",
+                         "anonimizado":  false,
+                         "direccion":  "Plaza del Lince 3, 1º",
+                         "consentimiento":  true,
+                         "codigoPostal":  "44001",
+                         "municipio":  "Teruel",
+                         "nif":  "X1234567L",
+                         "provincia":  "Teruel"
+                     },
+                     {
+                         "tipo":  "fisica",
+                         "apellidos":  "Giménez Roy",
+                         "id":  "d-006",
+                         "nombre":  "Pedro",
+                         "anonimizado":  false,
+                         "direccion":  "Carrer Inventat 15",
+                         "consentimiento":  true,
+                         "codigoPostal":  "08010",
+                         "municipio":  "Barcelona",
+                         "nif":  "Y7654321G",
+                         "provincia":  "Barcelona"
+                     },
+                     {
+                         "tipo":  "fisica",
+                         "apellidos":  "Campo Ibáñez",
+                         "id":  "d-007",
+                         "nombre":  "Laura",
+                         "anonimizado":  false,
+                         "direccion":  "Calle Imaginaria 5, 4º C",
+                         "consentimiento":  true,
+                         "codigoPostal":  "50018",
+                         "municipio":  "Zaragoza",
+                         "nif":  "17250005M",
+                         "provincia":  "Zaragoza"
+                     },
+                     {
+                         "tipo":  "fisica",
+                         "apellidos":  "Torres Valero",
+                         "id":  "d-008",
+                         "nombre":  "Elena",
+                         "anonimizado":  false,
+                         "direccion":  "Calle Falsa 21",
+                         "consentimiento":  true,
+                         "codigoPostal":  "28013",
+                         "municipio":  "Madrid",
+                         "nif":  "17250006Y",
+                         "provincia":  "Madrid"
+                     },
+                     {
+                         "tipo":  "juridica",
+                         "id":  "d-009",
+                         "razonSocial":  "Quesos del Cinca S.L.",
+                         "anonimizado":  false,
+                         "direccion":  "Polígono Ficticio, nave 6",
+                         "consentimiento":  true,
+                         "tipoPersonaJuridica":  "empresa",
+                         "codigoPostal":  "22300",
+                         "municipio":  "Barbastro",
+                         "nif":  "B50112234",
+                         "provincia":  "Huesca"
+                     },
+                     {
+                         "tipo":  "juridica",
+                         "id":  "d-010",
+                         "razonSocial":  "Asociación Amigos del Somontano",
+                         "anonimizado":  false,
+                         "direccion":  "Calle de la Peña 9",
+                         "consentimiento":  true,
+                         "tipoPersonaJuridica":  "asociacion",
+                         "codigoPostal":  "22300",
+                         "municipio":  "Barbastro",
+                         "nif":  "G50098763",
+                         "provincia":  "Huesca"
+                     }
+                 ],
+    "donaciones":  [
+                       {
+                           "id":  "n-001",
+                           "idDonante":  "d-001",
+                           "fecha":  "2024-01-05",
+                           "importeCentimos":  1000,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-002",
+                           "idDonante":  "d-001",
+                           "fecha":  "2024-02-05",
+                           "importeCentimos":  1000,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-003",
+                           "idDonante":  "d-001",
+                           "fecha":  "2024-03-05",
+                           "importeCentimos":  1000,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-004",
+                           "idDonante":  "d-001",
+                           "fecha":  "2024-04-05",
+                           "importeCentimos":  1000,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-005",
+                           "idDonante":  "d-001",
+                           "fecha":  "2024-05-05",
+                           "importeCentimos":  1000,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-006",
+                           "idDonante":  "d-001",
+                           "fecha":  "2024-06-05",
+                           "importeCentimos":  1000,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-007",
+                           "idDonante":  "d-001",
+                           "fecha":  "2024-07-05",
+                           "importeCentimos":  1000,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-008",
+                           "idDonante":  "d-001",
+                           "fecha":  "2024-08-05",
+                           "importeCentimos":  1000,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-009",
+                           "idDonante":  "d-001",
+                           "fecha":  "2024-09-05",
+                           "importeCentimos":  1000,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-010",
+                           "idDonante":  "d-001",
+                           "fecha":  "2024-10-05",
+                           "importeCentimos":  1000,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-011",
+                           "idDonante":  "d-001",
+                           "fecha":  "2024-11-05",
+                           "importeCentimos":  1000,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-012",
+                           "idDonante":  "d-001",
+                           "fecha":  "2024-12-05",
+                           "importeCentimos":  1000,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-013",
+                           "idDonante":  "d-001",
+                           "fecha":  "2025-01-05",
+                           "importeCentimos":  1500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-014",
+                           "idDonante":  "d-001",
+                           "fecha":  "2025-02-05",
+                           "importeCentimos":  1500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-015",
+                           "idDonante":  "d-001",
+                           "fecha":  "2025-03-05",
+                           "importeCentimos":  1500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-016",
+                           "idDonante":  "d-001",
+                           "fecha":  "2025-04-05",
+                           "importeCentimos":  1500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-017",
+                           "idDonante":  "d-001",
+                           "fecha":  "2025-05-05",
+                           "importeCentimos":  1500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-018",
+                           "idDonante":  "d-001",
+                           "fecha":  "2025-06-05",
+                           "importeCentimos":  1500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-019",
+                           "idDonante":  "d-001",
+                           "fecha":  "2025-07-05",
+                           "importeCentimos":  1500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-020",
+                           "idDonante":  "d-001",
+                           "fecha":  "2025-08-05",
+                           "importeCentimos":  1500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-021",
+                           "idDonante":  "d-001",
+                           "fecha":  "2025-09-05",
+                           "importeCentimos":  1500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-022",
+                           "idDonante":  "d-001",
+                           "fecha":  "2025-10-05",
+                           "importeCentimos":  1500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-023",
+                           "idDonante":  "d-001",
+                           "fecha":  "2025-11-05",
+                           "importeCentimos":  1500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-024",
+                           "idDonante":  "d-001",
+                           "fecha":  "2025-12-05",
+                           "importeCentimos":  1500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-025",
+                           "idDonante":  "d-001",
+                           "fecha":  "2026-01-05",
+                           "importeCentimos":  2000,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-026",
+                           "idDonante":  "d-001",
+                           "fecha":  "2026-02-05",
+                           "importeCentimos":  2000,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-027",
+                           "idDonante":  "d-001",
+                           "fecha":  "2026-03-05",
+                           "importeCentimos":  2000,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-028",
+                           "idDonante":  "d-001",
+                           "fecha":  "2026-04-05",
+                           "importeCentimos":  2000,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-029",
+                           "idDonante":  "d-001",
+                           "fecha":  "2026-05-05",
+                           "importeCentimos":  2000,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-030",
+                           "idDonante":  "d-001",
+                           "fecha":  "2026-06-05",
+                           "importeCentimos":  2000,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-031",
+                           "idDonante":  "d-001",
+                           "fecha":  "2026-07-05",
+                           "importeCentimos":  2000,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-032",
+                           "idDonante":  "d-001",
+                           "fecha":  "2026-08-05",
+                           "importeCentimos":  2000,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-033",
+                           "idDonante":  "d-001",
+                           "fecha":  "2026-09-05",
+                           "importeCentimos":  2000,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-034",
+                           "idDonante":  "d-001",
+                           "fecha":  "2026-10-05",
+                           "importeCentimos":  2000,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-035",
+                           "idDonante":  "d-001",
+                           "fecha":  "2026-11-05",
+                           "importeCentimos":  2000,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-036",
+                           "idDonante":  "d-001",
+                           "fecha":  "2026-12-05",
+                           "importeCentimos":  2000,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-037",
+                           "idDonante":  "d-003",
+                           "fecha":  "2025-01-10",
+                           "importeCentimos":  2500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-038",
+                           "idDonante":  "d-003",
+                           "fecha":  "2025-02-10",
+                           "importeCentimos":  2500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-039",
+                           "idDonante":  "d-003",
+                           "fecha":  "2025-03-10",
+                           "importeCentimos":  2500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-040",
+                           "idDonante":  "d-003",
+                           "fecha":  "2025-04-10",
+                           "importeCentimos":  2500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-041",
+                           "idDonante":  "d-003",
+                           "fecha":  "2025-05-10",
+                           "importeCentimos":  2500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-042",
+                           "idDonante":  "d-003",
+                           "fecha":  "2025-06-10",
+                           "importeCentimos":  2500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-043",
+                           "idDonante":  "d-003",
+                           "fecha":  "2025-07-10",
+                           "importeCentimos":  2500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-044",
+                           "idDonante":  "d-003",
+                           "fecha":  "2025-08-10",
+                           "importeCentimos":  2500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-045",
+                           "idDonante":  "d-003",
+                           "fecha":  "2025-09-10",
+                           "importeCentimos":  2500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-046",
+                           "idDonante":  "d-003",
+                           "fecha":  "2025-10-10",
+                           "importeCentimos":  2500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-047",
+                           "idDonante":  "d-003",
+                           "fecha":  "2025-11-10",
+                           "importeCentimos":  2500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-048",
+                           "idDonante":  "d-003",
+                           "fecha":  "2025-12-10",
+                           "importeCentimos":  2500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-049",
+                           "idDonante":  "d-003",
+                           "fecha":  "2026-01-10",
+                           "importeCentimos":  2500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-050",
+                           "idDonante":  "d-003",
+                           "fecha":  "2026-02-10",
+                           "importeCentimos":  2500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-051",
+                           "idDonante":  "d-003",
+                           "fecha":  "2026-03-10",
+                           "importeCentimos":  2500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-052",
+                           "idDonante":  "d-003",
+                           "fecha":  "2026-04-10",
+                           "importeCentimos":  2500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-053",
+                           "idDonante":  "d-003",
+                           "fecha":  "2026-05-10",
+                           "importeCentimos":  2500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-054",
+                           "idDonante":  "d-003",
+                           "fecha":  "2026-06-10",
+                           "importeCentimos":  2500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-055",
+                           "idDonante":  "d-003",
+                           "fecha":  "2026-07-10",
+                           "importeCentimos":  2500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-056",
+                           "idDonante":  "d-003",
+                           "fecha":  "2026-08-10",
+                           "importeCentimos":  2500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-057",
+                           "idDonante":  "d-003",
+                           "fecha":  "2026-09-10",
+                           "importeCentimos":  2500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-058",
+                           "idDonante":  "d-003",
+                           "fecha":  "2026-10-10",
+                           "importeCentimos":  2500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-059",
+                           "idDonante":  "d-003",
+                           "fecha":  "2026-11-10",
+                           "importeCentimos":  2500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-060",
+                           "idDonante":  "d-003",
+                           "fecha":  "2026-12-10",
+                           "importeCentimos":  2500,
+                           "formaPago":  "domiciliacion",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-061",
+                           "idDonante":  "d-002",
+                           "fecha":  "2024-06-14",
+                           "importeCentimos":  5000,
+                           "formaPago":  "transferencia",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-062",
+                           "idDonante":  "d-002",
+                           "fecha":  "2025-06-12",
+                           "importeCentimos":  5000,
+                           "formaPago":  "transferencia",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-063",
+                           "idDonante":  "d-002",
+                           "fecha":  "2026-06-11",
+                           "importeCentimos":  7500,
+                           "formaPago":  "transferencia",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-064",
+                           "idDonante":  "d-009",
+                           "fecha":  "2024-11-20",
+                           "importeCentimos":  50000,
+                           "formaPago":  "transferencia",
+                           "proyecto":  null
+                       },
+                       {
+                           "id":  "n-065",
+                           "idDonante":  "d-009",
+                           "fecha":  "2025-11-18",
+                           "importeCentimos":  50000,
+                           "formaPago":  "transferencia",
+                           "proyecto":  null
+                       },
+                       {
+                           "id":  "n-066",
+                           "idDonante":  "d-009",
+                           "fecha":  "2026-11-17",
+                           "importeCentimos":  100000,
+                           "formaPago":  "transferencia",
+                           "proyecto":  null
+                       },
+                       {
+                           "id":  "n-067",
+                           "idDonante":  "d-010",
+                           "fecha":  "2025-12-01",
+                           "importeCentimos":  75000,
+                           "formaPago":  "transferencia",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-068",
+                           "idDonante":  "d-010",
+                           "fecha":  "2026-12-01",
+                           "importeCentimos":  150000,
+                           "formaPago":  "transferencia",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-069",
+                           "idDonante":  "d-004",
+                           "fecha":  "2024-12-20",
+                           "importeCentimos":  3000,
+                           "formaPago":  "bizum",
+                           "proyecto":  null
+                       },
+                       {
+                           "id":  "n-070",
+                           "idDonante":  "d-005",
+                           "fecha":  "2025-04-02",
+                           "importeCentimos":  1000,
+                           "formaPago":  "tarjeta",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-071",
+                           "idDonante":  "d-005",
+                           "fecha":  "2026-03-15",
+                           "importeCentimos":  2500,
+                           "formaPago":  "tarjeta",
+                           "proyecto":  null
+                       },
+                       {
+                           "id":  "n-072",
+                           "idDonante":  "d-006",
+                           "fecha":  "2025-09-09",
+                           "importeCentimos":  12000,
+                           "formaPago":  "tarjeta",
+                           "proyecto":  "Lince ibérico"
+                       },
+                       {
+                           "id":  "n-073",
+                           "idDonante":  "d-007",
+                           "fecha":  "2024-05-03",
+                           "importeCentimos":  4000,
+                           "formaPago":  "efectivo",
+                           "proyecto":  null
+                       },
+                       {
+                           "id":  "n-074",
+                           "idDonante":  "d-007",
+                           "fecha":  "2026-02-14",
+                           "importeCentimos":  6000,
+                           "formaPago":  "bizum",
+                           "proyecto":  "Educación ambiental"
+                       },
+                       {
+                           "id":  "n-075",
+                           "idDonante":  "d-008",
+                           "fecha":  "2026-10-25",
+                           "importeCentimos":  20000,
+                           "formaPago":  "transferencia",
+                           "proyecto":  null
+                       }
+                   ],
+    "certificados":  [
+
+                     ],
+    "contadores":  {
+
+                   }
+}

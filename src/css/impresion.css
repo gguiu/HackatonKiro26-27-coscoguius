@@ -1,0 +1,113 @@
+/* Hoja de estilos de impresión (Req 11.2, 12.3, 12.4, 12.5).
+   Se enlaza desde index.html con media="print" o se aplica por @media print. */
+
+@page {
+  size: A4;
+  margin: 20mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+
+  /* Texto negro sobre blanco en todo el contenido */
+  main,
+  main * {
+    background: transparent !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Elementos que no se imprimen: navegación, pie, botones, enlace de saltar,
+     diálogos y región de avisos */
+  nav,
+  footer,
+  button,
+  [role="button"],
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  dialog,
+  .saltar-contenido,
+  .saltar,
+  a[href="#contenido"],
+  a[href="#main"],
+  [aria-live],
+  .no-imprimir {
+    display: none !important;
+  }
+
+  /* Cabecera: solo el logotipo; se oculta el resto de la navegación */
+  header {
+    display: block !important;
+    border: 0 !important;
+    padding: 0 !important;
+  }
+
+  header nav {
+    display: none !important;
+  }
+
+  /* Logotipo visible y con sus colores originales */
+  img,
+  .logo,
+  .certificado-logo {
+    display: block !important;
+    max-width: 100% !important;
+    max-height: 30mm;
+    height: auto;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Contenido completo del certificado, sin recortes ni desplazamientos */
+  main,
+  .certificado {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .certificado {
+    break-inside: avoid-page;
+    page-break-inside: avoid;
+  }
+
+  .certificado h1,
+  .certificado h2 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* Los enlaces se leen como texto normal */
+  a,
+  a:visited {
+    color: #000 !important;
+    text-decoration: none;
+  }
+
+  /* Marca de demostración: texto visible, con borde para que se distinga en blanco y negro */
+  .marca-demo,
+  [data-marca-demo] {
+    display: block !important;
+    visibility: visible !important;
+    border: 2pt solid #000 !important;
+    padding: 4pt 8pt;
+    margin: 0 0 8pt;
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

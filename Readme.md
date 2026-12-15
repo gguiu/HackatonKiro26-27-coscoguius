@@ -109,3 +109,41 @@ La evaluación ponderada se aplica a cada participante o pareja finalista sobre 
 | **Presentación** | 15 % | Claridad del pitch, demo con datos realistas y respuestas al jurado. |
 
 *Regla del núcleo obligatorio: la funcionalidad se valora sobre el núcleo obligatorio (hasta el 80 % de su peso). Las mejoras y el desafío completan el 20 % restante. Si el núcleo no funciona, las mejoras no puntúan.*
+
+
+---
+
+# Núcleo de donaciones: Fundación Lince del Somontano
+
+Prototipo web sin servidor para que una ONG registre donantes y donaciones en dinero y emita certificados imprimibles con el contenido del artículo 24 de la Ley 49/2002. Todo se guarda en el navegador (`localStorage`).
+
+> **Datos ficticios.** Todos los datos de la demo (entidad, donantes, NIF, domicilios e importes) son inventados. No hay datos personales ni NIF reales. Los textos legales (`docs/aviso-legal.md`, `docs/politica-privacidad.md`) son orientativos.
+
+## Arrancar la aplicación
+
+Sirve la **raíz del repositorio** (no hace falta instalar nada para la aplicación) con uno de estos comandos:
+
+```bash
+npx serve .
+# o bien
+python -m http.server 8080
+```
+
+Después abre la ruta `/src/` del servidor, por ejemplo `http://localhost:8080/src/` (con `npx serve .` usa el puerto que indique la consola, normalmente `http://localhost:3000/src/`).
+
+**Por qué no `serve src`:** la aplicación carga `data/demo.json` y los textos de `docs/`, que están fuera de `src/`. Si el servidor tiene `src/` como raíz, esos ficheros dan 404 y no se pueden cargar los datos de demo.
+
+## Tests
+
+Requiere Node.js 24 o superior. Instala las dependencias de desarrollo y ejecuta los tests:
+
+```bash
+npm install
+npm test
+```
+
+`npm test` ejecuta `node --test` sin argumento de directorio: en Node 24 `node --test tests/` falla porque trata `tests/` como un módulo. Alternativa equivalente: `node --test tests/*.test.js`.
+
+## Accesibilidad y diseño responsive
+
+Lista de comprobación (WCAG 2.1 AA y responsive desde 320 px): [docs/checklist-accesibilidad.md](docs/checklist-accesibilidad.md).

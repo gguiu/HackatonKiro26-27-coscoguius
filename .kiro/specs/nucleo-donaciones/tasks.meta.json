@@ -1,0 +1,991 @@
+{
+  "pbtResults": {
+    "4.3 Property 4: La validación señala exactamente los campos inválidos": {
+      "status": "passed",
+      "lastRunTimestamp": 1797325878999
+    },
+    "4.7 Property 12: La exportación de un donante contiene sus datos y solo los suyos": {
+      "status": "passed",
+      "lastRunTimestamp": 1797325935433
+    },
+    "5.2 Property 9: El filtro por donante devuelve exactamente sus donaciones, ordenadas": {
+      "status": "passed",
+      "lastRunTimestamp": 1797325940270
+    },
+    "4.6 Property 11: Anonimizar conserva las donaciones y elimina los datos personales": {
+      "status": "passed",
+      "lastRunTimestamp": 1797325942638
+    },
+    "5.4 Property 23: Borrar una donación sin certificado solo elimina esa donación": {
+      "status": "passed",
+      "lastRunTimestamp": 1797325943014
+    },
+    "5.3 Property 22: Editar una donación sin certificado conserva los cambios y respeta las validaciones": {
+      "status": "passed",
+      "lastRunTimestamp": 1797325947779
+    },
+    "6.6 Property 16: La numeración es correlativa por año sin repeticiones ni huecos": {
+      "status": "passed",
+      "lastRunTimestamp": 1797326010113
+    },
+    "6.7 Property 17: Reemitir un certificado es idempotente": {
+      "status": "passed",
+      "lastRunTimestamp": 1797326016052
+    },
+    "6.9 Property 24: Una donación certificada es inmutable": {
+      "status": "passed",
+      "lastRunTimestamp": 1797326099215
+    },
+    "6.3 Property 13: El certificado contiene todo el contenido obligatorio": {
+      "status": "passed",
+      "lastRunTimestamp": 1797326189196
+    },
+    "6.4 Property 14: El proyecto aparece en el certificado solo si se pide": {
+      "status": "passed",
+      "lastRunTimestamp": 1797326198919
+    },
+    "7.3 Property 19: Restablecer la demo es independiente del estado previo e idempotente": {
+      "status": "passed",
+      "lastRunTimestamp": 1797326207759
+    }
+  },
+  "executionHistory": {
+    "1. Preparar el proyecto y las herramientas de test": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325492019
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325502232
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325516995
+      }
+    ],
+    "2.1 Crear `src/js/validaciones.js`": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325493893
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325520899
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325570950
+      }
+    ],
+    "2.2 Crear `src/js/formato.js`": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325494651
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325523032
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325571756
+      }
+    ],
+    "2.3 Property 1: La normalización de NIF es idempotente y neutra ante el formato": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325494798
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325584746
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325640615
+      }
+    ],
+    "2.4 Property 2: Un NIF generado con control correcto es válido y uno con control alterado no lo es": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325494896
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325586801
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325641440
+      }
+    ],
+    "2.5 Property 3: Una cadena fuera de los formatos DNI, NIE y CIF no es un NIF válido": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325494965
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325649494
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325730144
+      }
+    ],
+    "2.6 Property 7: Los importes hacen ida y vuelta entre texto y céntimos": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325495034
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325651897
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325731250
+      }
+    ],
+    "2.7 Property 8: Las fechas hacen ida y vuelta y las futuras se rechazan": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325495128
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325653814
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325732036
+      }
+    ],
+    "3.1 Crear `src/js/almacenamiento.js`": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325495186
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325524649
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325572584
+      }
+    ],
+    "3.2 Property 6: El estado se conserva al guardar y recargar": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325495248
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325655895
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325732833
+      }
+    ],
+    "4.1 Crear `src/js/entidad.js`": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325495310
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325577230
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325637647
+      }
+    ],
+    "4.2 Crear `src/js/donantes.js`": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325495366
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325580017
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325638675
+      }
+    ],
+    "4.3 Property 4: La validación señala exactamente los campos inválidos": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325495428
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325744100
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325892717
+      }
+    ],
+    "4.4 Property 5: Las reglas de coherencia del donante se cumplen": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325495485
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325746286
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325893599
+      }
+    ],
+    "4.5 Property 10: Borrar un donante respeta las donaciones": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325495546
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325748226
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325894682
+      }
+    ],
+    "4.6 Property 11: Anonimizar conserva las donaciones y elimina los datos personales": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325495602
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325899018
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325961815
+      }
+    ],
+    "4.7 Property 12: La exportación de un donante contiene sus datos y solo los suyos": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325495663
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325901210
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325957878
+      }
+    ],
+    "5.1 Crear `src/js/donaciones.js`": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325495719
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325582273
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325639483
+      }
+    ],
+    "5.2 Property 9: El filtro por donante devuelve exactamente sus donaciones, ordenadas": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325495778
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325903684
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325960432
+      }
+    ],
+    "5.3 Property 22: Editar una donación sin certificado conserva los cambios y respeta las validaciones": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325495834
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325906007
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325962684
+      }
+    ],
+    "5.4 Property 23: Borrar una donación sin certificado solo elimina esa donación": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325495895
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325907728
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325959165
+      }
+    ],
+    "6.1 Crear `src/js/certificados.js`: comprobación y emisión": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325496015
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325738429
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325890679
+      }
+    ],
+    "6.2 Implementar `construirCertificado`": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325496083
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325969746
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326033740
+      }
+    ],
+    "6.3 Property 13: El certificado contiene todo el contenido obligatorio": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325496159
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326110935
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326217064
+      }
+    ],
+    "6.4 Property 14: El proyecto aparece en el certificado solo si se pide": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325496215
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326113217
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326219439
+      }
+    ],
+    "6.5 Property 15: Si falta algún dato obligatorio no se emite y se listan exactamente los que faltan": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325496280
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325975573
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326036162
+      }
+    ],
+    "6.6 Property 16: La numeración es correlativa por año sin repeticiones ni huecos": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325496346
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325978218
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326037280
+      }
+    ],
+    "6.7 Property 17: Reemitir un certificado es idempotente": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325496402
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325980280
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326038292
+      }
+    ],
+    "6.8 Property 18: La marca de demostración aparece si y solo si el indicador está activo": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325496462
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326115602
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326218050
+      }
+    ],
+    "6.9 Property 24: Una donación certificada es inmutable": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325496523
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326045660
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326106385
+      }
+    ],
+    "7.1 Crear `data/demo.json`": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325496581
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325741944
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325891838
+      }
+    ],
+    "7.2 Crear `src/js/demo.js`": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325496646
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325972979
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326034783
+      }
+    ],
+    "7.3 Property 19: Restablecer la demo es independiente del estado previo e idempotente": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325496706
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326118118
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326220433
+      }
+    ],
+    "7.4 Property 20: Empezar con datos reales deja la aplicación vacía y sin marca": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325496767
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326120413
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326221561
+      }
+    ],
+    "7.5 Property 21: Los datos de demo cumplen las invariantes de dominio": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325496830
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326224941
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326265659
+      }
+    ],
+    "8. Checkpoint del dominio": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325496885
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326269369
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326444136
+      }
+    ],
+    "9.1 Crear `src/js/ui.js`": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325497001
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326448948
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326512330
+      }
+    ],
+    "9.2 Crear `src/css/base.css` y `src/css/componentes.css`": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325497065
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326452444
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326513831
+      }
+    ],
+    "10.1 Vista de la entidad (`src/js/vistas/entidad.js`)": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325497134
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326522479
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326670682
+      }
+    ],
+    "10.2 Vista de donantes (`src/js/vistas/donantes.js`)": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325497198
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326526605
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326672174
+      }
+    ],
+    "10.3 Vista de donaciones (`src/js/vistas/donaciones.js`)": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325497266
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326531092
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326673246
+      }
+    ],
+    "10.4 Vista del certificado (`src/js/vistas/certificado.js`)": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325497381
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326535368
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326674525
+      }
+    ],
+    "10.5 Vista de datos de demo (`src/js/vistas/demo.js`)": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325497446
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326539549
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326674830
+      }
+    ],
+    "10.6 Vistas legales y textos (`src/js/vistas/legal.js`, `docs/aviso-legal.md`, `docs/politica-privacidad.md`)": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325497501
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326681227
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326737868
+      }
+    ],
+    "11. Crear la hoja de estilos de impresión": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325497563
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326454402
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326514042
+      }
+    ],
+    "12.1 Crear `src/js/app.js`": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325497622
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326745391
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326811797
+      }
+    ],
+    "12.2 Crear `src/index.html`": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325497684
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326684579
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326736909
+      }
+    ],
+    "13.1 Escribir un test de DOM con `jsdom` del escapado de texto": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325497744
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326816810
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326959012
+      }
+    ],
+    "13.2 Crear `docs/checklist-accesibilidad.md`": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325497799
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326819081
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326960399
+      }
+    ],
+    "13.3 Crear `README.md` ampliado": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325497864
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326821814
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326960872
+      }
+    ],
+    "14. Checkpoint final": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325497923
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326967127
+      },
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797327038318
+      }
+    ],
+    "2. Implementar validaciones y formato": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325732113
+      }
+    ],
+    "3. Implementar el almacenamiento": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325732911
+      }
+    ],
+    "4. Implementar el dominio de entidad y donantes": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325961881
+      }
+    ],
+    "5. Implementar el dominio de donaciones": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797325962783
+      }
+    ],
+    "6. Implementar el dominio de certificados": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326219495
+      }
+    ],
+    "7. Crear los datos de demo y su gestión": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326265736
+      }
+    ],
+    "9. Crear la base de interfaz accesible": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326513926
+      }
+    ],
+    "10. Implementar las Vistas": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326738163
+      }
+    ],
+    "12. Integrar la aplicación": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326811892
+      }
+    ],
+    "13. Verificación y documentación": [
+      {
+        "executionId": "50240b3e-cb6d-4a6f-98bf-3908ff960275",
+        "chatSessionId": "sess_995fdec1-1972-476c-8e69-b79dbff32a8d",
+        "timestamp": 1797326961129
+      }
+    ]
+  }
+}

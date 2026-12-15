@@ -1,0 +1,306 @@
+/* base.css - mobile first: una columna desde 320 px.
+   Paleta y contrastes (sobre fondo #FAF8F2):
+   texto #222 14,98:1; verde #233D26 11,19:1; foco #0B3D91 9,46:1; borde de controles #5C5C4E 6,39:1.
+   Ocre #B56E22 (3,79:1) y terracota #C84B28 (4,4:1) NO llegan a 4,5:1: solo decoracion
+   (bordes, subrayados) o texto grande, nunca texto normal.
+   Version negativa para cabecera/pie oscuros: #FBF9F3 sobre #1E3522 12,56:1; #E69D45 sobre #1E3522 5,84:1. */
+
+:root {
+  --color-fondo: #FAF8F2;
+  --color-superficie: #ffffff;
+  --color-texto: #222222;
+  --color-verde: #233D26;
+  --color-verde-texto: #ffffff;
+  --color-ocre: #B56E22; /* solo decoracion o texto grande */
+  --color-foco: #0b3d91;
+  --color-borde-control: #5c5c4e;
+  --color-borde-suave: #cfc7b0;
+  --color-error: #9b1c1c;
+  --color-fondo-error: #fdecec;
+  --color-ok: #233D26;
+  --color-fondo-ok: #e6f2e8;
+  --color-aviso: #5a3a07;
+  --color-fondo-aviso: #fdf0d5;
+  --color-terracota: #C84B28; /* solo decoracion o texto grande */
+  --color-verde-oscuro: #1E3522;
+  --color-texto-negativo: #FBF9F3;
+  --color-acento-negativo: #E69D45;
+  --objetivo-tactil: 44px;
+  --espacio: 1rem;
+  --ancho-max: 60rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  overflow-wrap: anywhere;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+h1, h2, h3 {
+  color: var(--color-verde);
+  line-height: 1.25;
+  margin: 0 0 var(--espacio);
+}
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.125rem; }
+
+p, ul, ol, dl, table, form, fieldset {
+  margin: 0 0 var(--espacio);
+}
+
+a {
+  color: var(--color-verde);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+a:hover {
+  color: var(--color-texto);
+  text-decoration-thickness: 3px;
+}
+
+/* Foco visible (Req 17.3) */
+:focus-visible {
+  outline: 3px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+/* El h1 recibe el foco programático al cambiar de vista: sin anillo */
+h1[tabindex="-1"]:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Enlace "Saltar al contenido": fuera de pantalla hasta recibir foco */
+.saltar {
+  position: absolute;
+  left: 0.5rem;
+  top: -100px;
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--objetivo-tactil);
+  padding: 0 1rem;
+  background: var(--color-verde);
+  color: var(--color-verde-texto);
+  font-weight: 700;
+  border-radius: 0 0 4px 4px;
+}
+.saltar:focus,
+.saltar:focus-visible {
+  top: 0;
+}
+
+/* Estructura: una columna, sin desplazamiento horizontal */
+header[role="banner"],
+body > header {
+  background: var(--color-superficie);
+  border-bottom: 4px solid var(--color-verde);
+  padding: 0.75rem var(--espacio);
+}
+
+body > header img,
+.logotipo {
+  display: block;
+  max-width: 100%;
+  max-height: 4rem;
+  width: auto;
+  height: auto;
+}
+
+main {
+  display: block;
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding: var(--espacio);
+}
+
+body > footer {
+  border-top: 4px solid var(--color-ocre);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  padding: var(--espacio);
+  font-size: 0.9375rem;
+}
+.pie-contenido {
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+}
+.pie-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0 0 var(--espacio);
+  padding: 0;
+  list-style: none;
+}
+.pie-enlaces a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--objetivo-tactil);
+}
+.pie-autor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-weight: 600;
+}
+.pie-autor img {
+  display: block;
+  height: 32px;
+  width: auto;
+  max-width: 100%;
+}
+
+/* Navegación */
+nav ul {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--objetivo-tactil);
+  min-width: var(--objetivo-tactil);
+  padding: 0 0.5rem;
+  color: var(--color-verde);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 4px solid transparent;
+}
+nav a:hover {
+  border-bottom-color: var(--color-borde-suave);
+}
+
+/* Sección activa: subrayado grueso además de aria-current (no solo color) */
+nav a[aria-current="page"] {
+  border-bottom: 6px solid var(--color-ocre);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.3em;
+}
+
+/* Formularios */
+fieldset {
+  border: 1px solid var(--color-borde-control);
+  border-radius: 4px;
+  padding: var(--espacio);
+  min-width: 0;
+}
+legend {
+  padding: 0 0.25rem;
+  font-weight: 700;
+  color: var(--color-verde);
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: var(--objetivo-tactil);
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--color-texto);
+  background: var(--color-superficie);
+  border: 2px solid var(--color-borde-control);
+  border-radius: 4px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  display: inline-block;
+  width: 1.5rem;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  min-height: 1.5rem;
+  margin: 0.6rem 0.5rem 0.6rem 0;
+  vertical-align: middle;
+  accent-color: var(--color-verde);
+}
+
+/* Etiqueta de casilla/radio: toda la fila es objetivo táctil */
+label:has(> input[type="checkbox"]),
+label:has(> input[type="radio"]) {
+  display: flex;
+  align-items: center;
+  min-height: var(--objetivo-tactil);
+  font-weight: 400;
+}
+
+textarea {
+  min-height: 6rem;
+}
+
+[aria-invalid="true"] {
+  border-color: var(--color-error);
+  border-width: 3px;
+}
+
+.campo {
+  margin-bottom: var(--espacio);
+}
+.ayuda {
+  margin: 0.25rem 0 0;
+  font-size: 0.9375rem;
+}
+
+/* Dos columnas solo cuando hay espacio */
+@media (min-width: 640px) {
+  h1 { font-size: 1.875rem; }
+  h2 { font-size: 1.5rem; }
+  main { padding: 1.5rem; }
+  body > header { padding: 1rem 1.5rem; }
+  .rejilla {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--espacio);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
