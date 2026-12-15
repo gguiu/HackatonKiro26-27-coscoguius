@@ -100,3 +100,13 @@
 .tarjeta-creditos img {
   max-width: 100%;
 }
+.creditos-equipo img {
+  height: 64px;
+  width: auto;
+  object-fit: contain;
+}
+.creditos-logos img {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}

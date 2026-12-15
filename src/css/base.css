@@ -160,12 +160,17 @@ body > footer {
 .pie-contenido {
   max-width: var(--ancho-max);
   margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
 }
 .pie-enlaces {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 1rem;
-  margin: 0 0 var(--espacio);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -174,7 +179,7 @@ body > footer {
   align-items: center;
   min-height: var(--objetivo-tactil);
 }
-.pie-autor {
+.pie-creditos {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -182,8 +187,9 @@ body > footer {
   margin: 0;
   font-weight: 600;
 }
-.pie-autor img {
-  display: block;
+.pie-creditos img {
+  display: inline-block;
+  vertical-align: middle;
   height: 32px;
   width: auto;
   max-width: 100%;
