@@ -37,7 +37,8 @@
   input[type="submit"],
   input[type="reset"],
   dialog,
-  .no-imprimir {
+  .no-imprimir,
+  .tarjeta-creditos {
     display: none !important;
   }
 
@@ -53,21 +54,42 @@
     padding: 0 !important;
   }
 
+  /* Recuadro del certificado: 12 mm de relleno interior */
+  .certificado {
+    padding: 12mm !important;
+    border: 0.5pt solid #000 !important;
+    border-radius: 0 !important;
+  }
+
   /* Cabecera del certificado: logotipo, marca de demostración y título */
   .certificado-cabecera {
     display: block !important;
     border: 0 !important;
     padding: 0 !important;
     margin: 0 0 4mm;
+    text-align: center;
   }
 
+  .certificado-entidad {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 4mm;
+    margin: 0 0 3mm;
+  }
+
+  .certificado-entidad p {
+    margin: 0;
+  }
+
+  .certificado-entidad img,
   .certificado-cabecera .certificado-logo {
     display: block !important;
+    height: 25mm !important;
+    max-height: 25mm !important;
     max-width: 100% !important;
-    max-height: 18mm;
-    width: auto;
-    height: auto;
-    margin: 0 0 3mm;
+    width: auto !important;
+    margin: 0;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -96,6 +118,7 @@
   .certificado h1 {
     font-size: 16pt;
     margin: 0 0 3mm;
+    text-align: center;
   }
 
   .certificado h2 {

@@ -1,7 +1,7 @@
 // Vista de la Ficha de la entidad (Req 1.1-1.6, 11.4).
 
 import { guardarEntidad } from '../entidad.js';
-import { crearCampo, mostrarErrores } from '../ui.js';
+import { crearCampo, crearSeccion, mostrarErrores } from '../ui.js';
 
 export const TITULO = 'Ficha de la entidad';
 
@@ -21,18 +21,27 @@ export function render(contenedor, ctx) {
   formulario.setAttribute('aria-label', TITULO);
 
   formulario.append(
-    crearCampo({ id: 'denominacion', etiqueta: 'Denominación', obligatorio: true, valor: entidad.denominacion ?? '' }),
-    crearCampo({ id: 'nif', etiqueta: 'NIF', obligatorio: true, valor: entidad.nif ?? '' }),
-    crearCampo({ id: 'domicilio', etiqueta: 'Domicilio fiscal', obligatorio: true, valor: entidad.domicilio ?? '' }),
-    crearCampo({ id: 'codigoPostal', etiqueta: 'Código postal', obligatorio: true, valor: entidad.codigoPostal ?? '' }),
-    crearCampo({ id: 'municipio', etiqueta: 'Municipio', obligatorio: true, valor: entidad.municipio ?? '' }),
-    crearCampo({ id: 'provincia', etiqueta: 'Provincia', obligatorio: true, valor: entidad.provincia ?? '' }),
-    crearCampo({
-      id: 'acogidaLey49',
-      etiqueta: 'Entidad acogida al régimen fiscal de la Ley 49/2002',
-      tipo: 'checkbox',
-      valor: entidad.acogidaLey49 === true,
-    }),
+    crearSeccion(
+      'Datos de la entidad',
+      crearCampo({ id: 'denominacion', etiqueta: 'Denominación', obligatorio: true, valor: entidad.denominacion ?? '' }),
+      crearCampo({ id: 'nif', etiqueta: 'NIF', obligatorio: true, valor: entidad.nif ?? '' }),
+    ),
+    crearSeccion(
+      'Domicilio fiscal',
+      crearCampo({ id: 'domicilio', etiqueta: 'Domicilio fiscal', obligatorio: true, valor: entidad.domicilio ?? '' }),
+      crearCampo({ id: 'codigoPostal', etiqueta: 'Código postal', obligatorio: true, valor: entidad.codigoPostal ?? '' }),
+      crearCampo({ id: 'municipio', etiqueta: 'Municipio', obligatorio: true, valor: entidad.municipio ?? '' }),
+      crearCampo({ id: 'provincia', etiqueta: 'Provincia', obligatorio: true, valor: entidad.provincia ?? '' }),
+    ),
+    crearSeccion(
+      'Régimen fiscal',
+      crearCampo({
+        id: 'acogidaLey49',
+        etiqueta: 'Entidad acogida al régimen fiscal de la Ley 49/2002',
+        tipo: 'checkbox',
+        valor: entidad.acogidaLey49 === true,
+      }),
+    ),
   );
 
   const boton = document.createElement('button');

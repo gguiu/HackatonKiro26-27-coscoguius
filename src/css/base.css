@@ -46,8 +46,8 @@ body {
   margin: 0;
   min-width: 320px;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  font-size: 1rem;
-  line-height: 1.5;
+  font-size: 1.0625rem; /* 17 px (Req 1.4) */
+  line-height: 1.55;
   color: var(--color-texto);
   background: var(--color-fondo);
   overflow-wrap: anywhere;
@@ -62,12 +62,24 @@ video {
 
 h1, h2, h3 {
   color: var(--color-verde);
+  font-weight: 700;
   line-height: 1.25;
   margin: 0 0 var(--espacio);
 }
-h1 { font-size: 1.5rem; }
-h2 { font-size: 1.25rem; }
-h3 { font-size: 1.125rem; }
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.375rem; }
+h3 { font-size: 1.1875rem; }
+
+/* Espacio entre secciones consecutivas (Req 1.6) */
+main > section + section,
+main > article + article,
+main > section + article,
+main > article + section {
+  margin-top: 2rem;
+}
+main h2:not(:first-child) {
+  margin-top: 2rem;
+}
 
 p, ul, ol, dl, table, form, fieldset {
   margin: 0 0 var(--espacio);
@@ -197,6 +209,7 @@ nav a {
   font-weight: 600;
   text-decoration: none;
   border-bottom: 4px solid transparent;
+  transition: border-color 150ms ease, background-color 150ms ease;
 }
 nav a:hover {
   border-bottom-color: var(--color-borde-suave);
@@ -212,8 +225,8 @@ nav a[aria-current="page"] {
 
 /* Formularios */
 fieldset {
-  border: 1px solid var(--color-borde-control);
-  border-radius: 4px;
+  border: 1px solid var(--color-borde-suave);
+  border-radius: 12px;
   padding: var(--espacio);
   min-width: 0;
 }
@@ -241,7 +254,8 @@ textarea {
   color: var(--color-texto);
   background: var(--color-superficie);
   border: 2px solid var(--color-borde-control);
-  border-radius: 4px;
+  border-radius: 8px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 input[type="checkbox"],
@@ -282,10 +296,14 @@ textarea {
   font-size: 0.9375rem;
 }
 
+/* Contenedor transparente para que sus campos participen en la rejilla del padre */
+.rejilla > .contenido { display: contents; }
+fieldset { margin-bottom: var(--espacio); }
+
 /* Dos columnas solo cuando hay espacio */
 @media (min-width: 640px) {
-  h1 { font-size: 1.875rem; }
-  h2 { font-size: 1.5rem; }
+  h1 { font-size: 2.125rem; }
+  h2 { font-size: 1.625rem; }
   main { padding: 1.5rem; }
   body > header { padding: 1rem 1.5rem; }
   .rejilla {
@@ -304,3 +322,12 @@ textarea {
     scroll-behavior: auto !important;
   }
 }
+
+/* Cabecera: marca, paisaje e iconos de navegación */
+.cabecera-marca { display: flex; align-items: center; gap: 1rem; }
+.cabecera-nombre { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--color-verde); }
+.cabecera-paisaje { display: block; width: 100%; height: 2.5rem; margin-top: 0.5rem; }
+nav a .icono { flex: none; margin-right: 0.4rem; }
+nav a { max-width: 100%; }
+
+.rejilla > .info-proteccion { grid-column: 1 / -1; }

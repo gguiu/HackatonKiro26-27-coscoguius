@@ -63,3 +63,28 @@ Revisión manual de los requisitos 17, 18 y 19 (WCAG 2.1 AA y diseño responsive
 | Fecha | Persona revisora | Herramienta o método | Vistas revisadas | Resultado e incidencias |
 |---|---|---|---|---|
 |  |  |  |  |  |
+
+## Verificación del rediseño visual (tarea 6.3)
+
+Requisitos del spec `rediseno-visual`: 2.4, 2.5, 3.3, 11.6, 12.2, 12.3, 12.7 y 12.8. Las casillas manuales quedan sin marcar hasta que una persona las revise en el navegador.
+
+### Pruebas automáticas
+
+| Comprobación | Resultado |
+|---|---|
+| `npm test` completo | 119 pruebas, 119 correctas, 0 fallos, 0 canceladas, 0 omitidas |
+
+### Verificación manual
+
+| Comprobación | Requisitos | Cómo se comprueba | Revisado |
+|---|---|---|---|
+| Lighthouse: Accesibilidad 100 en Inicio (`#/`) | 2.4, 2.5, 12.2 | DevTools > Lighthouse > Accesibilidad, en escritorio y en móvil. Registrar la puntuación y justificar cualquier incidencia | [ ] |
+| Teclado y foco | 3.3, 12.3 | Recorrer Inicio y el resto de Vistas con Tab y Mayús+Tab. Comprobar el orden lógico, el contorno de foco visible en cada control y el enlace "Saltar al contenido" | [ ] |
+| Ancho de 320 px | 11.6, 12.7 | DevTools en modo dispositivo a 320 px. Comprobar que no hay barra de desplazamiento horizontal en Inicio ni en las demás Vistas, y que cabecera, navegación y pie se leen bien | [ ] |
+| Vista previa de impresión del Certificado en una hoja A4 | 12.8 | Abrir un Certificado, imprimir (Ctrl+P), papel A4. Comprobar que cabe en una hoja, que no aparecen navegación, pie ni botones, y que el logotipo y el texto se ven correctamente | [ ] |
+
+### Registro
+
+| Fecha | Persona revisora | Herramienta o método | Vistas revisadas | Resultado e incidencias |
+|---|---|---|---|---|
+|  |  | Lighthouse, teclado, DevTools 320 px, vista previa de impresión A4 |  | Pendiente de la revisión manual |

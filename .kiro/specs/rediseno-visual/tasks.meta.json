@@ -1,0 +1,502 @@
+{
+  "pbtResults": {
+    "2.3 Escribir test de propiedad: los contadores anuales coinciden con el modelo de referencia": {
+      "status": "passed",
+      "lastRunTimestamp": 1797330104703
+    },
+    "2.5 Escribir test de propiedad: las últimas donaciones son un prefijo ordenado": {
+      "status": "passed",
+      "lastRunTimestamp": 1797330109597
+    },
+    "5.3 Escribir test de propiedad: el certificado no contiene logos de terceros": {
+      "status": "passed",
+      "lastRunTimestamp": 1797330584155
+    }
+  },
+  "executionHistory": {
+    "1.1 Actualizar `base.css` y `componentes.css` con la paleta, la tipografía de 16-17 px con títulos en negrita, el espaciado entre secciones, las tarjetas de 12 px, los botones primario y secundario con hover y foco, las filas alternas de tablas y las transiciones con `prefers-reduced-motion`": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330005474
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330012759
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330067669
+      }
+    ],
+    "1.2 Rehacer `index.html` con la cabecera (logo ≥ 64 px, nombre, franja SVG de montañas y olivos), las cinco pestañas con iconos SVG `aria-hidden` incluida \"Inicio\" (`#/inicio`), y el pie con \"Aviso legal\", \"Política de privacidad\" y \"Desarrollado por CoscoGuius\" (`../images/logo-equipo.png`, 32 px, alt \"Logotipo de CoscoGuius\")": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330005552
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330074734
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330126318
+      }
+    ],
+    "1.3 Escribir `tests/shell.test.js` (jsdom) que compruebe cabecera, pestañas con SVG `aria-hidden`, pie, favicon y existencia en disco de las imágenes referenciadas": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330005606
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330180816
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330323578
+      }
+    ],
+    "1.4 Ejecutar `npm test` y corregir cualquier fallo antes de continuar": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330005667
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330328045
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330365505
+      }
+    ],
+    "2.1 Crear `src/js/resumen.js` con `anioDe`, `resumenAnual`, `resumenProyectos` y `ultimasDonaciones`, comentando `// Req X.Y` en cada función": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330005721
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330015062
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330068315
+      }
+    ],
+    "2.2 Escribir test de propiedad: el total recaudado es la suma de importes del año": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330005782
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330077112
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330127097
+      }
+    ],
+    "2.3 Escribir test de propiedad: los contadores anuales coinciden con el modelo de referencia": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330005836
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330079453
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330127901
+      }
+    ],
+    "2.4 Escribir test de propiedad: los proyectos reparten el total con proyecto": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330005899
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330081577
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330128702
+      }
+    ],
+    "2.5 Escribir test de propiedad: las últimas donaciones son un prefijo ordenado": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330005951
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330083609
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330129371
+      }
+    ],
+    "2.6 Escribir test de ejemplo para el estado sin donaciones (totales a 0, 0 % en cada proyecto) y ejecutar `npm test`": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330006012
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330135533
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330176965
+      }
+    ],
+    "3.1 Crear `src/js/vistas/inicio.js` y `src/css/inicio.css` con bienvenida, tres botones de acción, cuatro tarjetas de resumen, tarjetas de proyecto con `<progress>` y porcentaje en texto, últimas 5 donaciones, bloque \"¿Cómo funciona?\" con `ol` de 3 pasos y Tarjeta_Creditos (imágenes de 64 px y 40 px con sus `alt`)": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330006087
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330184532
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330324770
+      }
+    ],
+    "3.2 Modificar `app.js`: añadir la ruta `inicio`, usar `#/inicio` por defecto y para rutas desconocidas (con aviso), y abrir el formulario de alta en `#/donantes/nuevo`; los botones de acción navegan a `#/donaciones`, `#/donantes/nuevo` y `#/donaciones`": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330006154
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330331387
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330364695
+      }
+    ],
+    "3.3 Escribir `tests/inicio.dom.test.js` (jsdom) con bienvenida, botones, tarjetas, \"¿Cómo funciona?\", créditos (`src`, `alt`, alturas, sin \"patrocin\"), navegación de botones, ruta por defecto y vacío": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330006218
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330370419
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330453419
+      }
+    ],
+    "3.4 Ejecutar `npm test` y corregir cualquier fallo antes de continuar": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330006293
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330513305
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330530764
+      }
+    ],
+    "4.1 Agrupar los campos de los formularios de donantes, donaciones y entidad en `fieldset` con `legend` y en dos columnas desde 640 px, sin cambiar `id`, `name` ni etiquetas": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330006355
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330372821
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330454470
+      }
+    ],
+    "4.2 En `donantes.js`, mostrar tras un alta correcta la alerta con el botón \"Registrar una donación de este donante\" hacia `#/donaciones/<idDonante>`": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330006429
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330459780
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330503365
+      }
+    ],
+    "4.3 En `donaciones.js`, preseleccionar el donante desde `ctx.parametros[0]`, mostrar tras un alta correcta el botón \"Emitir su certificado\" hacia `#/certificado/<id>` y sustituir el botón de cada fila por \"Certificado\" con nombre accesible": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330006497
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330462747
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330504668
+      }
+    ],
+    "4.4 Escribir test de propiedad: cada fila del listado tiene su botón Certificado": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330006568
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330535168
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330595560
+      }
+    ],
+    "4.5 Escribir test de ejemplo del flujo donante → donación → certificado y ejecutar `npm test`": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330006635
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330537965
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330596811
+      }
+    ],
+    "5.1 En `vistas/certificado.js`, colocar el logo junto al nombre de la fundación en la cabecera del documento y centrar el título \"Certificado de donación\", sin cambiar los textos legales": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330006703
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330374782
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330455450
+      }
+    ],
+    "5.2 En `impresion.css`, añadir `padding: 12mm` al recuadro, logo de 25 mm de alto, título centrado, ocultar `.tarjeta-creditos` y ajustar espacios para una hoja A4, conservando `@page` 15mm, `11pt` y las reglas `display: none` de `body > header`, `nav` y `footer`": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330006769
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330465368
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330505910
+      }
+    ],
+    "5.3 Escribir test de propiedad: el certificado no contiene logos de terceros": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330006837
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330539696
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330598574
+      }
+    ],
+    "5.4 Escribir test de ejemplo de las reglas de `impresion.css` (12 mm, 25 mm, centrado, ocultos) y ejecutar `npm test`": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330006987
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330542060
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330598897
+      }
+    ],
+    "6.1 Escribir `tests/contraste.test.js` que calcule el contraste de los pares texto/fondo de las variables CSS (≥ 4,5:1) y compruebe que ocre y terracota no se usan como color de texto normal": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330007037
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330603716
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330635352
+      }
+    ],
+    "6.2 Escribir test de ejemplo que compruebe `prefers-reduced-motion` en el CSS y que todo SVG decorativo tiene `aria-hidden=\"true\"`": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330007098
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330605788
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330636648
+      }
+    ],
+    "6.3 Ejecutar `npm test` completo y documentar en `docs/checklist-accesibilidad.md` la verificación manual: Lighthouse 100 en Inicio, teclado y foco, 320 px, vista previa de impresión del certificado en una hoja A4": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330007153
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330640900
+      },
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330665627
+      }
+    ],
+    "2. Cálculos del resumen anual": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330177036
+      }
+    ],
+    "1. Base visual: paleta, cabecera, navegación y pie": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330365578
+      }
+    ],
+    "3. Vista Inicio y router": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330531148
+      }
+    ],
+    "4. Formularios agrupados y flujo guiado": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330597017
+      }
+    ],
+    "5. Certificado e impresión": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330599117
+      }
+    ],
+    "6. Contraste, accesibilidad y verificación final": [
+      {
+        "executionId": "53de95ab-9b22-4a22-ae82-5b7246ae4527",
+        "chatSessionId": "sess_545d5a05-df78-42f0-a92a-dd6bf36990d8",
+        "timestamp": 1797330665714
+      }
+    ]
+  }
+}

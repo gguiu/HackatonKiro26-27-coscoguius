@@ -9,7 +9,7 @@ import {
   MOTIVO_LEGAL_FISCAL,
 } from '../donantes.js';
 import { nombreCompleto } from '../formato.js';
-import { crearCampo, mostrarErrores, confirmar, tablaAdaptable } from '../ui.js';
+import { crearCampo, crearSeccion, mostrarErrores, confirmar, tablaAdaptable } from '../ui.js';
 
 export const TITULO = 'Donantes';
 
@@ -75,6 +75,23 @@ export function render(contenedor, ctx) {
   let tipoActual = 'fisica';
   let bloqueo = null; // { id, nombre }
   let formularioAbierto = false;
+  let altaReciente = null; // { id, nombre } tras un alta correcta (Req 9.1, 9.2)
+
+  // Req 9.1, 9.2: confirmación del alta con acceso directo a registrar su donación
+  function pintarAltaReciente() {
+    const alerta = el('div', undefined, 'alerta alerta-exito alerta-alta');
+    alerta.setAttribute('role', 'status');
+    alerta.appendChild(el('strong', `Donante ${altaReciente.nombre} guardado correctamente.`));
+    const acc = el('div', undefined, 'acciones');
+    const id = altaReciente.id;
+    acc.appendChild(
+      boton('Registrar una donación de este donante', '', () => {
+        window.location.hash = `#/donaciones/${encodeURIComponent(id)}`;
+      }),
+    );
+    alerta.appendChild(acc);
+    return alerta;
+  }
 
   function pintar() {
     const estado = ctx.obtenerEstado();
@@ -83,6 +100,7 @@ export function render(contenedor, ctx) {
     h1.tabIndex = -1;
     contenedor.appendChild(h1);
 
+    if (altaReciente) contenedor.appendChild(pintarAltaReciente());
     if (bloqueo) contenedor.appendChild(pintarBloqueo());
 
     contenedor.appendChild(pintarTabla(estado));
@@ -96,6 +114,7 @@ export function render(contenedor, ctx) {
 
   function abrirFormulario(id) {
     editandoId = id;
+    altaReciente = null;
     const d = id ? ctx.obtenerEstado().donantes.find((x) => x.id === id) : null;
     tipoActual = d?.tipo ?? 'fisica';
     formularioAbierto = true;
@@ -269,10 +288,7 @@ export function render(contenedor, ctx) {
       ],
       valor: tipoActual,
     });
-    form.appendChild(selTipo);
-
-    const zonaNombre = el('div');
-    form.appendChild(zonaNombre);
+    const zonaNombre = el('div', undefined, 'contenido');
     const pintarNombre = () => {
       zonaNombre.replaceChildren();
       if (tipoActual === 'juridica') {
@@ -294,26 +310,32 @@ export function render(contenedor, ctx) {
       pintarNombre();
     });
 
-    form.appendChild(crearCampo({ id: 'nif', etiqueta: 'NIF', obligatorio: true, valor: previo?.nif ?? '' }));
-    form.appendChild(crearCampo({ id: 'direccion', etiqueta: 'Dirección', valor: previo?.direccion ?? '' }));
     form.appendChild(
-      crearCampo({ id: 'codigoPostal', etiqueta: 'Código postal', obligatorio: true, valor: previo?.codigoPostal ?? '' }),
+      crearSeccion(
+        'Datos del donante',
+        selTipo,
+        zonaNombre,
+        crearCampo({ id: 'nif', etiqueta: 'NIF', obligatorio: true, valor: previo?.nif ?? '' }),
+      ),
     );
     form.appendChild(
-      crearCampo({ id: 'municipio', etiqueta: 'Municipio', obligatorio: true, valor: previo?.municipio ?? '' }),
+      crearSeccion(
+        'Domicilio',
+        crearCampo({ id: 'direccion', etiqueta: 'Dirección', valor: previo?.direccion ?? '' }),
+        crearCampo({ id: 'codigoPostal', etiqueta: 'Código postal', obligatorio: true, valor: previo?.codigoPostal ?? '' }),
+        crearCampo({ id: 'municipio', etiqueta: 'Municipio', obligatorio: true, valor: previo?.municipio ?? '' }),
+        crearCampo({ id: 'provincia', etiqueta: 'Provincia', valor: previo?.provincia ?? '' }),
+      ),
     );
-    form.appendChild(crearCampo({ id: 'provincia', etiqueta: 'Provincia', valor: previo?.provincia ?? '' }));
-
-    form.appendChild(bloqueProteccionDatos(estado));
     // Req 5.2, 5.5: casilla sin marcar en el alta
     form.appendChild(
-      crearCampo({
+      crearSeccion('Protección de datos', bloqueProteccionDatos(estado), crearCampo({
         id: 'consentimiento',
         etiqueta: 'Consiento el tratamiento de mis datos según la información anterior',
         tipo: 'checkbox',
         obligatorio: !previo,
         valor: previo ? previo.consentimiento === true : false,
-      }),
+      })),
     );
 
     const acc = el('div', undefined, 'acciones');
@@ -351,7 +373,15 @@ export function render(contenedor, ctx) {
       const editado = Boolean(editandoId);
       formularioAbierto = false;
       editandoId = null;
+      altaReciente = editado ? null : { id: r.donante.id, nombre: nombreCompleto(r.donante) };
       pintar();
+      if (altaReciente) {
+        const alerta = contenedor.querySelector('.alerta-alta');
+        if (alerta) {
+          alerta.tabIndex = -1;
+          alerta.focus();
+        }
+      }
       ctx.anunciar(editado ? 'Donante actualizado.' : 'Donante guardado.');
     });
 
@@ -359,5 +389,7 @@ export function render(contenedor, ctx) {
     return seccion;
   }
 
+  // Req 5.6: #/donantes/nuevo abre directamente el formulario de alta
+  if (ctx.parametros?.[0] === 'nuevo') formularioAbierto = true;
   pintar();
 }

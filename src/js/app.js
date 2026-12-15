@@ -3,6 +3,7 @@
 import { cargarEstado, guardarEstado } from './almacenamiento.js';
 import { arrancar, restablecerDemo } from './demo.js';
 import { anunciar } from './ui.js';
+import * as inicio from './vistas/inicio.js';
 import * as entidad from './vistas/entidad.js';
 import * as donantes from './vistas/donantes.js';
 import * as donaciones from './vistas/donaciones.js';
@@ -16,10 +17,11 @@ import {
 } from './vistas/legal.js';
 
 const URL_DEMO = '../data/demo.json';
-const RUTA_POR_DEFECTO = '#/donantes';
+const RUTA_POR_DEFECTO = '#/inicio';
 const NOMBRE_APP = 'Fundación Lince del Somontano';
 
 const RUTAS = {
+  inicio: { titulo: inicio.TITULO, render: inicio.render },
   entidad: { titulo: entidad.TITULO, render: entidad.render },
   donantes: { titulo: donantes.TITULO, render: donantes.render },
   donaciones: { titulo: donaciones.TITULO, render: donaciones.render },
@@ -159,11 +161,11 @@ function renderizar() {
   let desconocida = false;
   let activa = nombre;
   if (nombre === '') {
-    ruta = RUTAS.donantes;
-    activa = 'donantes';
+    ruta = RUTAS.inicio;
+    activa = 'inicio';
   } else if (!ruta) {
-    ruta = RUTAS.donantes;
-    activa = 'donantes';
+    ruta = RUTAS.inicio;
+    activa = 'inicio';
     desconocida = true;
   }
 
@@ -175,7 +177,7 @@ function renderizar() {
     const aviso = document.createElement('p');
     aviso.className = 'aviso';
     aviso.setAttribute('role', 'alert');
-    aviso.textContent = 'La página que buscas no existe. Te mostramos la lista de donantes.';
+    aviso.textContent = 'La página que buscas no existe. Te mostramos la página de inicio.';
     main.prepend(aviso);
   }
 

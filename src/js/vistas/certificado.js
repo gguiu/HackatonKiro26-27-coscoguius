@@ -30,7 +30,9 @@ function pintarDocumento(modelo) {
   logo.className = 'certificado-logo';
   logo.src = modelo.logo.src;
   logo.alt = modelo.logo.alt;
-  cab.appendChild(logo);
+  const marcaEntidad = el('div', null, 'certificado-entidad');
+  marcaEntidad.append(logo, el('p', modelo.entidad.denominacion, 'certificado-fundacion'));
+  cab.appendChild(marcaEntidad);
   if (modelo.marcaDemo) {
     const marca = el('p', modelo.marcaDemo, 'marca-demo');
     marca.setAttribute('data-marca-demo', '');

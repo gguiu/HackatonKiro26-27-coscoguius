@@ -4,7 +4,7 @@
 import { guardarDonacion, borrarDonacion, filtrarDonaciones, PROYECTOS } from '../donaciones.js';
 import { FORMAS_PAGO } from '../validaciones.js';
 import { formatearImporte, formatearImporteSinSimbolo, isoAFechaEs, nombreCompleto } from '../formato.js';
-import { crearCampo, mostrarErrores, confirmar, tablaAdaptable } from '../ui.js';
+import { crearCampo, crearSeccion, mostrarErrores, confirmar, tablaAdaptable } from '../ui.js';
 
 export const TITULO = 'Donaciones';
 
@@ -82,6 +82,11 @@ export function render(contenedor, ctx) {
   let editandoId = null;
   let filtro = '';
 
+  // Req 9.2: preselecciona el donante recibido en la ruta; se ignora si no existe
+  const idParametro = ctx.parametros?.[0];
+  const idPreseleccionado =
+    idParametro && donantes.some((d) => d.id === idParametro) ? idParametro : '';
+
   // ---------- Formulario ----------
   const seccionForm = el('section');
   seccionForm.setAttribute('aria-labelledby', 'titulo-form-donacion');
@@ -98,7 +103,8 @@ export function render(contenedor, ctx) {
     form.setAttribute('aria-labelledby', 'titulo-form-donacion');
 
     const estado = ctx.obtenerEstado();
-    form.appendChild(
+    const campos = [];
+    campos.push(
       crearCampo({
         id: 'idDonante',
         etiqueta: 'Donante',
@@ -108,10 +114,10 @@ export function render(contenedor, ctx) {
           { valor: '', texto: 'Selecciona un donante' },
           ...(estado.donantes ?? []).map((d) => ({ valor: d.id, texto: nombreCompleto(d) })),
         ],
-        valor: donacion ? donacion.idDonante : '',
+        valor: donacion ? donacion.idDonante : idPreseleccionado,
       }),
     );
-    form.appendChild(
+    campos.push(
       crearCampo({
         id: 'fecha',
         etiqueta: 'Fecha',
@@ -120,7 +126,7 @@ export function render(contenedor, ctx) {
         valor: donacion ? donacion.fecha : '',
       }),
     );
-    form.appendChild(
+    campos.push(
       crearCampo({
         id: 'importe',
         etiqueta: 'Importe (€)',
@@ -130,7 +136,7 @@ export function render(contenedor, ctx) {
         valor: donacion ? formatearImporteSinSimbolo(donacion.importeCentimos) : '',
       }),
     );
-    form.appendChild(
+    campos.push(
       crearCampo({
         id: 'formaPago',
         etiqueta: 'Forma de pago',
@@ -143,7 +149,7 @@ export function render(contenedor, ctx) {
         valor: donacion ? donacion.formaPago : '',
       }),
     );
-    form.appendChild(
+    campos.push(
       crearCampo({
         id: 'proyecto',
         etiqueta: 'Proyecto (opcional)',
@@ -152,6 +158,8 @@ export function render(contenedor, ctx) {
         valor: donacion ? donacion.proyecto ?? '' : '',
       }),
     );
+
+    form.appendChild(crearSeccion('Datos de la donación', ...campos));
 
     const acciones = el('div', undefined, 'acciones');
     const guardar = el('button', donacion ? 'Guardar cambios' : 'Registrar donación');
@@ -179,6 +187,7 @@ export function render(contenedor, ctx) {
         formaPago: form.elements.formaPago.value,
         proyecto: form.elements.proyecto.value,
       };
+      const idsAntes = new Set((ctx.obtenerEstado().donaciones ?? []).map((d) => d.id));
       const res = guardarDonacion(ctx.obtenerEstado(), datos, ctx.hoyIso());
       if (res.bloqueo) {
         mostrarBloqueo(res.bloqueo); // Req 22.6-22.8
@@ -203,6 +212,17 @@ export function render(contenedor, ctx) {
       pintarFormulario(null);
       pintarLista();
       mostrarOk(eraEdicion ? 'Donación actualizada correctamente.' : 'Donación registrada correctamente.');
+      if (!eraEdicion) {
+        // Req 9.3: id de la donación nueva = id presente tras guardar y ausente antes
+        const nueva = (ctx.obtenerEstado().donaciones ?? []).find((d) => !idsAntes.has(d.id));
+        if (nueva) {
+          const accion = el('div', undefined, 'acciones');
+          accion.appendChild(
+            boton('Emitir su certificado', '', () => ctx.navegar(`#/certificado/${nueva.id}`)),
+          );
+          mensajes.appendChild(accion);
+        }
+      }
     });
 
     seccionForm.appendChild(form);
@@ -242,7 +262,6 @@ export function render(contenedor, ctx) {
     const estado = ctx.obtenerEstado();
     const lista = filtrarDonaciones(estado, filtro || null);
     const porId = new Map((estado.donantes ?? []).map((d) => [d.id, d]));
-    const certificados = new Map((estado.certificados ?? []).map((c) => [c.idDonacion, c]));
 
     contador.textContent = textoContador(lista.length);
     zonaTabla.textContent = '';
@@ -263,16 +282,15 @@ export function render(contenedor, ctx) {
       const donante = porId.get(d.idDonante);
       const nombre = nombreCompleto(donante);
       const resumen = `${isoAFechaEs(d.fecha)} de ${nombre}`;
-      const cert = certificados.get(d.id);
       const acciones = el('div', undefined, 'acciones');
       acciones.append(
         boton('Editar', 'secundario', () => editar(d.id), `Editar donación del ${resumen}`),
         boton('Borrar', 'peligro', () => borrar(d.id), `Borrar donación del ${resumen}`),
         boton(
-          cert ? 'Ver certificado' : 'Emitir certificado',
+          'Certificado',
           'secundario',
           () => ctx.navegar(`#/certificado/${d.id}`),
-          `${cert ? 'Ver' : 'Emitir'} certificado de la donación del ${resumen}`,
+          `Certificado de la donación del ${resumen}`,
         ),
       );
       return {

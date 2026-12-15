@@ -7,23 +7,36 @@
   <link rel="icon" type="image/png" href="assets/logo-fundacion.png">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/inicio.css">
   <link rel="stylesheet" href="css/impresion.css">
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
   <header>
-    <img class="logotipo" src="assets/logo-fundacion.png" alt="Logotipo de la Fundación Lince del Somontano">
+    <div class="cabecera-marca">
+      <img class="logotipo" src="assets/logo-fundacion.png" alt="Logotipo de la Fundación Lince del Somontano" height="64">
+      <p class="cabecera-nombre">Fundación Lince del Somontano</p>
+    </div>
+    <svg class="cabecera-paisaje" aria-hidden="true" focusable="false" viewBox="0 0 800 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 60 L0 38 L90 12 L160 36 L250 6 L340 40 L430 18 L520 42 L620 10 L710 36 L800 20 L800 60 Z" fill="#233D26" opacity="0.18"/>
+      <path d="M0 60 L0 46 L120 30 L220 48 L330 28 L450 50 L580 30 L700 48 L800 34 L800 60 Z" fill="#233D26" opacity="0.3"/>
+      <g fill="#B56E22">
+        <rect x="58" y="44" width="3" height="16"/><ellipse cx="59.5" cy="40" rx="12" ry="8"/>
+        <rect x="388" y="46" width="3" height="14"/><ellipse cx="389.5" cy="42" rx="11" ry="7"/>
+        <rect x="688" y="44" width="3" height="16"/><ellipse cx="689.5" cy="40" rx="12" ry="8"/>
+      </g>
+    </svg>
     <nav aria-label="Principal">
       <ul>
-        <li><a href="#/entidad">Entidad</a></li>
-        <li><a href="#/donantes">Donantes</a></li>
-        <li><a href="#/donaciones">Donaciones</a></li>
-        <li><a href="#/demo">Datos de demo</a></li>
+        <li><a href="#/inicio"><svg class="icono" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg><span>Inicio</span></a></li>
+        <li><a href="#/entidad"><svg class="icono" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6"/></svg><span>Entidad</span></a></li>
+        <li><a href="#/donantes"><svg class="icono" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7"/><path d="M17 11a3 3 0 0 0 0-6"/><path d="M19 21c0-3-1-5-3-6"/></svg><span>Donantes</span></a></li>
+        <li><a href="#/donaciones"><svg class="icono" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg><span>Donaciones</span></a></li>
+        <li><a href="#/demo"><svg class="icono" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>Datos de demo</span></a></li>
       </ul>
     </nav>
   </header>
-
   <div id="region-aria-live" aria-live="polite" role="status"></div>
 
   <main id="contenido" tabindex="-1"></main>
@@ -34,6 +47,7 @@
         <li><a href="#/aviso-legal">Aviso legal</a></li>
         <li><a href="#/privacidad">Política de privacidad</a></li>
       </ul>
+      <p class="pie-creditos"><span>Desarrollado por CoscoGuius</span> <img src="../images/logo-equipo.png" alt="Logotipo de CoscoGuius" height="32"></p>
     </div>
   </footer>
 

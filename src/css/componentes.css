@@ -16,15 +16,43 @@ button,
   color: var(--color-verde-texto);
   background: var(--color-verde);
   border: 2px solid var(--color-verde);
-  border-radius: 4px;
+  border-radius: 8px;
   cursor: pointer;
   text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease,
+    box-shadow 150ms ease, transform 150ms ease;
 }
 button:hover,
 .boton:hover {
   background: #1E3522;
   border-color: #1E3522;
   color: var(--color-verde-texto);
+  box-shadow: 0 2px 6px rgba(35, 61, 38, 0.3);
+  transform: translateY(-1px);
+}
+button:focus-visible,
+.boton:focus-visible {
+  outline: 3px solid var(--color-foco);
+  outline-offset: 3px;
+}
+
+/* Tarjeta: contenedor blanco, 12 px de radio, sombra suave (Req 3.1) */
+.tarjeta,
+main > section,
+main > article,
+main > form {
+  padding: 1.5rem;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde-suave);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(35, 61, 38, 0.08);
+}
+.tarjeta.interactiva {
+  transition: box-shadow 150ms ease, transform 150ms ease;
+}
+.tarjeta.interactiva:hover {
+  box-shadow: 0 6px 16px rgba(35, 61, 38, 0.15);
+  transform: translateY(-2px);
 }
 
 button.secundario,
@@ -36,7 +64,9 @@ button.secundario,
 button.secundario:hover,
 .boton.secundario:hover {
   background: var(--color-fondo-ok);
+  border-color: var(--color-verde);
   color: var(--color-verde);
+  box-shadow: none;
 }
 
 button.peligro,
@@ -146,6 +176,10 @@ td.numero,
 th.numero {
   text-align: right;
 }
+/* Filas alternas suaves (Req 3.7) */
+tbody tr:nth-child(even) {
+  background: #f4f0e4;
+}
 
 /* Tablas como tarjetas apiladas por debajo de 640 px (Req 19.3) */
 @media (max-width: 639.98px) {
@@ -175,9 +209,14 @@ th.numero {
 
   tbody tr {
     margin-bottom: var(--espacio);
-    border: 2px solid var(--color-borde-control);
-    border-radius: 4px;
+    border: 1px solid var(--color-borde-suave);
+    border-radius: 12px;
     background: var(--color-superficie);
+    box-shadow: 0 2px 8px rgba(35, 61, 38, 0.08);
+    overflow: hidden;
+  }
+  tbody tr:nth-child(even) {
+    background: #f4f0e4;
   }
 
   td,
@@ -268,9 +307,22 @@ dialog .acciones {
   width: auto;
   height: auto;
 }
+.certificado .certificado-entidad {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: var(--espacio);
+}
+.certificado .certificado-fundacion {
+  margin: 0;
+  font-weight: 700;
+}
 .certificado h1,
 .certificado h2 {
   font-size: 1.25rem;
+}
+.certificado h1 {
+  text-align: center;
 }
 .certificado .marca-demo {
   display: block;

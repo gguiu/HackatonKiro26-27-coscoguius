@@ -9,6 +9,19 @@ const ID_REGION = 'region-aria-live';
 // El `name` del control es igual a `id`, para casar con `campo` de los errores de validación.
 // tipo: 'text' | 'email' | 'date' | 'number' | ... | 'textarea' | 'select' | 'checkbox'
 // Para 'select' admite `opciones: [{ valor, texto }]`. `valor` opcional como valor inicial.
+// Agrupa campos en un fieldset con legend; los campos van en una rejilla de dos columnas desde 640 px.
+// Req 3.4, 3.5, 3.6
+export function crearSeccion(titulo, ...hijos) {
+  const fs = document.createElement('fieldset');
+  const lg = document.createElement('legend');
+  lg.textContent = titulo;
+  const rejilla = document.createElement('div');
+  rejilla.className = 'rejilla';
+  rejilla.append(...hijos);
+  fs.append(lg, rejilla);
+  return fs;
+}
+
 export function crearCampo({ id, etiqueta, tipo = 'text', obligatorio = false, ayuda, opciones = [], valor } = {}) {
   const cont = document.createElement('div');
   cont.className = 'campo';
