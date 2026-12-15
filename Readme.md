@@ -153,11 +153,7 @@ Todos los datos de la demo son ficticios: la entidad, 10 donantes, 75 donaciones
 - Certificado anual que agrupe las donaciones de un ejercicio.
 - Exportación de datos para el modelo 182.
 
-## 10. Pitch
-
-Guion del pitch de 3 minutos para dos personas: [docs/pitch.md](docs/pitch.md).
-
-## 11. Créditos
+## 10. Créditos
 
 <p>
   <img src="images/logo-equipo.png" alt="Logotipo del equipo CoscoGuius" width="120">
